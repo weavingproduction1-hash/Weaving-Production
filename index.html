@@ -1080,6 +1080,54 @@
         .bu-finish-modal input,.bu-finish-modal select { width:100%; min-height:42px; border:1px solid #cbd5e1; border-radius:8px; padding:8px 10px; font-size:16px; box-sizing:border-box; }
         .bu-finish-modal-actions { display:flex; gap:10px; justify-content:flex-end; margin-top:18px; }
 
+    
+        /* Freeze panes: fixed table headers and first machine-number column */
+        .freeze-scroll-wrap {
+            position: relative;
+            max-height: 70vh;
+            overflow: auto;
+            overscroll-behavior: contain;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-gutter: stable;
+        }
+        .freeze-scroll-wrap table { border-collapse: separate !important; border-spacing: 0; }
+        .freeze-scroll-wrap thead th {
+            position: sticky; top: 0; z-index: 4;
+            background: var(--header-bg, #e2e8f0);
+        }
+        .freeze-scroll-wrap thead tr:nth-child(2) th { top: 28px; z-index: 4; }
+        .freeze-scroll-wrap .freeze-machine-col {
+            position: sticky; left: 0; z-index: 3;
+            background: #fff;
+        }
+        .freeze-scroll-wrap thead .freeze-machine-col {
+            z-index: 6; background: var(--header-bg, #e2e8f0);
+        }
+        .freeze-scroll-wrap tbody .freeze-machine-col {
+            box-shadow: 2px 0 3px rgba(15,23,42,.10);
+        }
+        @media (max-width: 600px) {
+            .freeze-scroll-wrap { max-height: 68vh; }
+        }
+
+    
+        #data-table th:first-child, #data-table td:first-child,
+        .stop-records-table th:first-child, .stop-records-table td:first-child,
+        .beam-table th:first-child, .beam-table td:first-child {
+            position: sticky; left: 0; z-index: 3; background: #fff;
+        }
+        #data-table thead th:first-child,
+        .stop-records-table thead th:first-child,
+        .beam-table thead th:first-child {
+            z-index: 7; background: var(--header-bg, #e2e8f0);
+        }
+        #data-table thead th, .stop-records-table thead th,
+        .beam-table thead th, #item-wise-table thead th {
+            position: sticky; top: 0; z-index: 5;
+        }
+        #data-table thead tr:nth-child(2) th,
+        .beam-table thead tr:nth-child(2) th { top: 28px; }
+
     </style>
 </head>
 <body>
@@ -1256,6 +1304,7 @@
             </div>
         </div>
 
+        <div class="freeze-scroll-wrap" aria-label="Production sheet table; header and machine number remain fixed">
         <table id="data-table">
             <colgroup>
                 <col style="width: 62px;">
@@ -1286,7 +1335,6 @@
                     <th colspan="3">Downtime (Minit)</th>
                     <th colspan="3">Runing Time</th>
                     <th rowspan="2">Total Production</th>
-                    <th rowspan="2">Balance Length</th>
                     <th rowspan="2">Total Efficiency</th>
                     <th rowspan="2">Status</th>
                     <th rowspan="2">Remarks</th>
@@ -1314,6 +1362,7 @@
                 <!-- Rows dynamically rendered here -->
             </tbody>
         </table>
+        </div>
     </div>
 </div>
 
@@ -1331,7 +1380,7 @@
         <div class="form-group" style="min-width:150px;flex:1;"><label for="iw-month">Month</label><select id="iw-month" onchange="renderItemWise()"><option value="">All months</option><option value="01">January</option><option value="02">February</option><option value="03">March</option><option value="04">April</option><option value="05">May</option><option value="06">June</option><option value="07">July</option><option value="08">August</option><option value="09">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select></div>
         <div class="form-group" style="min-width:130px;flex:1;"><label for="iw-year">Year</label><select id="iw-year" onchange="renderItemWise()"><option value="">All years</option></select></div>
     </div>
-    <div style="overflow-x:auto;">
+    <div class="freeze-scroll-wrap" aria-label="Item-wise production table; header remains fixed">
         <table id="item-wise-table" style="width:100%;border-collapse:collapse;min-width:560px;">
             <thead>
                 <tr>
@@ -1437,7 +1486,7 @@
 
     
 
-    <div style="overflow-x:auto;">
+    <div class="freeze-scroll-wrap" aria-label="Stop machine table; header and machine number remain fixed">
         <table class="stop-records-table">
             <thead>
                 <tr>
@@ -1480,7 +1529,7 @@
         </div>
     </div>
 
-    <div style="overflow-x:auto;">
+    <div class="freeze-scroll-wrap" aria-label="Beam upload table; header and machine number remain fixed">
         <table class="beam-table">
             <thead>
                 <tr>
@@ -1496,8 +1545,9 @@
                     <th rowspan="2">Total Density</th>
                     <th rowspan="2">RPM</th>
                     <th rowspan="2">Length</th>
+                    <th rowspan="2">Total Production</th>
                     <th rowspan="2">Balance Length</th>
-                    <th rowspan="2">Low Length</th>
+                    <th rowspan="2">Low Balance</th>
                     <th colspan="3">Runing</th>
                     <th colspan="3">Finish / Cutting</th>
                     <th rowspan="2">New / Cutting</th>
@@ -2437,7 +2487,7 @@
         tbody.innerHTML = '';
         const records = getFilteredSheetRecords();
 
-        const colSpan = currentRole === 'admin' ? 25 : 24;
+        const colSpan = currentRole === 'admin' ? 24 : 23;
 
         if (records.length === 0) {
             const tr = document.createElement('tr');
@@ -2455,7 +2505,6 @@
 
             const beamInfo = getBeamInfoForLoom(r.loomNo, r.date, r.id);
             const dfNumberDisplay = r.dfNumber || beamInfo.dfNumber || '-';
-            const balanceLengthDisplay = beamInfo.balanceLength;
 
             const actionCell = currentRole === 'admin'
                 ? `<td class="no-print"><div class="action-btns"><button class="edit-btn" onclick="editRecord('${r.id}')">Edit</button><button class="del-btn" onclick="deleteRecord('${r.id}')">Del</button></div></td>`
@@ -2482,7 +2531,6 @@
                 <td>${r.shifts.b.run !== '' ? r.shifts.b.run : '-'}</td>
                 <td>${r.shifts.c.run !== '' ? r.shifts.c.run : '-'}</td>
                 <td class="total-col">${r.totalProd}</td>
-                <td class="total-col" style="color:#0f766e;">${escapeHtml(balanceLengthDisplay)}</td>
                 <td class="${effCellClass}">${r.totalEff}</td>
                 <td class="${statusCellClass}">${statusInfo.label}</td>
                 <td>${escapeHtml(r.remarks || '-')}</td>
@@ -2857,7 +2905,6 @@
             r.shifts.a.down, r.shifts.b.down, r.shifts.c.down,
             r.shifts.a.run, r.shifts.b.run, r.shifts.c.run,
             r.totalProd,
-            getBeamInfoForLoom(r.loomNo, r.date).balanceLength,
             r.totalEff,
             getEfficiencyStatusInfo(r.totalEff).label,
             `"${(r.remarks || '').replace(/"/g, '""')}"`
@@ -4129,24 +4176,24 @@
         return { dfNumber, balanceLength: finalBal.toFixed(2) };
     }
 
-    // Beam Upload-এর নির্দিষ্ট Beam-এর Balance: Length থেকে ঐ D/F-এর
-    // Beam upload তারিখের পরের প্রতিদিনের Production বাদ দেওয়া হয়।
-    function getBeamUploadBalance(beam) {
-        const length = parseNumericLength(beam && beam.length);
-        if (!Number.isFinite(length)) return null;
+    // Beam Upload-এর নির্দিষ্ট D/F Number অনুযায়ী Production Sheet-এর মোট Production।
+    function getBeamUploadTotalProduction(beam) {
         const beamDate = parseYearMonth(beam.runDate || beam.date || '').iso || String(beam.runDate || beam.date || '').trim();
         const df = normalizeDfNumber(beam.dfNumber || '');
         const loom = String(beam.loomNo || '').trim();
         let productionTotal = 0;
+
         cachedRecords.forEach(r => {
             const rDate = parseYearMonth(r.date || '').iso || String(r.date || '').trim();
             if (beamDate && rDate && rDate < beamDate) return;
+
             let sameBeam = false;
             if (df) {
                 let rDf = String(r.dfNumber || '').trim();
                 if (!rDf) {
                     const rLoom = String(r.loomNo || '').trim();
-                    const candidates = cachedBeamRecords.filter(b => String(b.loomNo || '').trim() === rLoom)
+                    const candidates = cachedBeamRecords
+                        .filter(b => String(b.loomNo || '').trim() === rLoom)
                         .sort((a, b) => parseBeamTimestampForSort(b).localeCompare(parseBeamTimestampForSort(a)));
                     const rBeam = candidates.find(b => {
                         const bDate = parseYearMonth(b.runDate || b.date || '').iso || String(b.runDate || b.date || '').trim();
@@ -4158,9 +4205,33 @@
             } else {
                 sameBeam = String(r.loomNo || '').trim() === loom;
             }
+
             if (sameBeam) productionTotal += getRecordProductionValue(r);
         });
-        return Math.max(0, length - productionTotal);
+
+        return productionTotal;
+    }
+
+    function getBeamUploadBalance(beam) {
+        const length = parseNumericLength(beam && beam.length);
+        if (!Number.isFinite(length)) return null;
+        return Math.max(0, length - getBeamUploadTotalProduction(beam));
+    }
+
+    // একই মেশিনে পরবর্তীতে অন্য D/F এন্ট্রি হলে আগের Beam-টি Finished হিসেবে দেখাবে।
+    function isBeamReplacedByNewDf(beam) {
+        const loom = String(beam && beam.loomNo || '').trim();
+        const df = normalizeDfNumber(beam && beam.dfNumber || '');
+        if (!loom || !df) return false;
+
+        const currentStamp = parseBeamTimestampForSort(beam);
+        return cachedBeamRecords.some(other => {
+            if (String(other.id || '') === String(beam.id || '')) return false;
+            if (String(other.loomNo || '').trim() !== loom) return false;
+            const otherDf = normalizeDfNumber(other.dfNumber || '');
+            if (!otherDf || otherDf === df) return false;
+            return parseBeamTimestampForSort(other).localeCompare(currentStamp) > 0;
+        });
     }
 
     function handleInlineBeamKeydown(e) {
@@ -4385,8 +4456,9 @@
                     <td style="font-weight:700;">${escapeHtml(r.totalDensity || '-')}</td>
                     <td>${escapeHtml(r.rpm || '-')}</td>
                     <td style="font-weight:700;">${lenVal > 0 ? lenVal : '-'}</td>
+                    <td style="font-weight:700;">${getBeamUploadTotalProduction(r).toFixed(2)}</td>
                     <td style="font-weight:700;">${(() => { const bal = getBeamUploadBalance(r); return bal == null ? '-' : bal.toFixed(2); })()}</td>
-                    <td>${(() => { const bal = getBeamUploadBalance(r); return bal != null && bal < 1000 ? '<span style="color:#dc2626;font-weight:900;">LOW BALANCE</span>' : '-'; })()}</td>
+                    <td>${(() => { const bal = getBeamUploadBalance(r); const finished = isBeamReplacedByNewDf(r) || (bal != null && bal < 200); return finished ? '<span style="color:#16a34a;font-weight:900;">Beam Finish</span>' : '-'; })()}</td>
                     <td>${r.runDate ? escapeHtml(formatDateDMY(r.runDate)) : '-'}</td>
                     <td>${escapeHtml(r.runTime || '-')}</td>
                     <td>${escapeHtml(r.runShift || '-')}</td>
@@ -4429,6 +4501,7 @@
         });
     }
 </script>
+
 
 </body>
 </html>
