@@ -2009,19 +2009,19 @@
         const records = cachedRecords
             .filter(r => String(r.loomNo) === String(loomNo) && r.itemName && String(r.itemName).trim() !== '')
             .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
-        if (records.length) return String(records[0].itemName).trim();
-        try {
-            return localStorage.getItem('weaving_last_item_name') || '';
-        } catch (e) {
-            return '';
-        }
+        return records.length ? String(records[0].itemName).trim() : '';
     }
 
     function checkExistingRecord() {
         const date = getISODate('entry-date');
         if (date) setDateInput('entry-date', date);
         const loomNo = document.getElementById('loom-no').value;
-        if (!date || !loomNo) return;
+        if (!loomNo) return;
+        const latestItem = getLatestItemForMachine(loomNo);
+        if (!date) {
+            document.getElementById('item-name').value = latestItem;
+            return;
+        }
 
         const existing = cachedRecords.find(r => r.date === date && String(r.loomNo) === String(loomNo));
         adminEditedFields.clear();
@@ -2029,12 +2029,12 @@
             if (currentRole === 'admin') editingOriginalRecord = JSON.parse(JSON.stringify(existing));
             if (currentRole === 'entry') {
                 resetShiftFieldsOnly();
-                document.getElementById('item-name').value = existing.itemName || getLatestItemForMachine(loomNo);
+                document.getElementById('item-name').value = existing.itemName || latestItem;
                 document.getElementById('rpm').value = existing.rpm || getLatestRpmForMachine(loomNo);
                 alert('This Loom entry for ' + date + ' already exists. Only Admin can edit existing entries.');
                 return;
             }
-            document.getElementById('item-name').value = existing.itemName || getLatestItemForMachine(loomNo);
+            document.getElementById('item-name').value = existing.itemName || latestItem;
             document.getElementById('rpm').value = existing.rpm || getLatestRpmForMachine(loomNo);
             document.getElementById('remarks').value = existing.remarks || '';
             ['a', 'b', 'c'].forEach(s => {
@@ -2046,7 +2046,6 @@
             });
         } else {
             editingOriginalRecord = null;
-            const prevItem = document.getElementById('item-name').value.trim();
             const prevRpm = document.getElementById('rpm').value.trim();
             const prevRemarks = document.getElementById('remarks').value.trim();
             const hasAnyShiftInput = ['a', 'b', 'c'].some(s =>
@@ -2057,7 +2056,7 @@
             if (!hasAnyShiftInput) {
                 resetShiftFieldsOnly();
             }
-            document.getElementById('item-name').value = prevItem || getLatestItemForMachine(loomNo);
+            document.getElementById('item-name').value = latestItem;
             document.getElementById('rpm').value = prevRpm || getLatestRpmForMachine(loomNo);
             if (!prevRemarks) {
                 document.getElementById('remarks').value = '';
