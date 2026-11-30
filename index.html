@@ -2070,6 +2070,8 @@
         const latestItem = getLatestItemForMachine(loomNo);
         if (!date) {
             document.getElementById('item-name').value = latestItem;
+            // Always load RPM for the currently selected machine; do not retain another machine's RPM.
+            document.getElementById('rpm').value = getLatestRpmForMachine(loomNo);
             return;
         }
 
@@ -2096,7 +2098,6 @@
             });
         } else {
             editingOriginalRecord = null;
-            const prevRpm = document.getElementById('rpm').value.trim();
             const prevRemarks = document.getElementById('remarks').value.trim();
             const hasAnyShiftInput = ['a', 'b', 'c'].some(s =>
                 document.getElementById('prod-' + s).value !== '' ||
@@ -2107,7 +2108,8 @@
                 resetShiftFieldsOnly();
             }
             document.getElementById('item-name').value = latestItem;
-            document.getElementById('rpm').value = prevRpm || getLatestRpmForMachine(loomNo);
+            // A new machine/date entry must use the latest RPM belonging to this machine.
+            document.getElementById('rpm').value = getLatestRpmForMachine(loomNo);
             if (!prevRemarks) {
                 document.getElementById('remarks').value = '';
             }
@@ -2206,6 +2208,28 @@
             cachedRecords = list;
             localStorage.setItem(LOCAL_BACKUP_KEY, JSON.stringify(cachedRecords));
             setSyncIndicator(true);
+
+            // Refresh the open Production Details entry form after the latest
+            // Firebase records arrive. The form may have been opened before
+            // cloud data finished loading, so its RPM could otherwise stay stale.
+            const loomField = document.getElementById('loom-no');
+            const rpmField = document.getElementById('rpm');
+            const formWrapper = document.getElementById('entry-form-wrapper');
+            if (loomField && rpmField && formWrapper &&
+                formWrapper.style.display !== 'none' && loomField.value &&
+                document.activeElement !== rpmField &&
+                !(currentRole === 'admin' && adminEditedFields.has('rpm'))) {
+                const selectedLoom = String(loomField.value);
+                const selectedDate = getISODate('entry-date');
+                const sameDateRecord = selectedDate
+                    ? cachedRecords.find(r => String(r.loomNo) === selectedLoom && r.date === selectedDate)
+                    : null;
+                const cloudRpm = sameDateRecord && sameDateRecord.rpm !== '' && sameDateRecord.rpm != null
+                    ? sameDateRecord.rpm
+                    : getLatestRpmForMachine(selectedLoom);
+                rpmField.value = cloudRpm == null ? '' : cloudRpm;
+            }
+
             renderTable();
             if (document.getElementById('item-wise-page').style.display === 'block') {
                 populateItemWiseFilters();
