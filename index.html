@@ -1196,71 +1196,14 @@
                 </div>
             </div>
 
-            <!-- 3 Shifts Grid (3 fields per shift: Production, Weft Stops, Downtime) -->
-            <div class="shifts-grid">
-                <div class="shift-box shift-a">
-                    <div class="shift-header">
-                        <span class="shift-title">Shift - A</span>
-                        <span class="eff-badge" id="eff-preview-a">Eff: 0.0%</span>
-                    </div>
-                    <div class="shift-inputs">
-                        <div class="form-group">
-                            <label for="prod-a">Production</label>
-                            <input type="number" step="0.01" id="prod-a" inputmode="decimal" placeholder="0" oninput="updateLiveEff('a')">
-                        </div>
-                        <div class="form-group">
-                            <label for="weft-a">Weft Stops (Count)</label>
-                            <input type="number" id="weft-a" inputmode="numeric" placeholder="0" oninput="updateLiveEff('a')">
-                        </div>
-                        <div class="form-group">
-                            <label for="down-a">Downtime (Minit)</label>
-                            <input type="number" id="down-a" inputmode="decimal" placeholder="0" oninput="updateLiveEff('a')">
-                        </div>
-                    </div>
-                </div>
-
-                <div class="shift-box shift-b">
-                    <div class="shift-header">
-                        <span class="shift-title">Shift - B</span>
-                        <span class="eff-badge" id="eff-preview-b">Eff: 0.0%</span>
-                    </div>
-                    <div class="shift-inputs">
-                        <div class="form-group">
-                            <label for="prod-b">Production</label>
-                            <input type="number" step="0.01" id="prod-b" inputmode="decimal" placeholder="0" oninput="updateLiveEff('b')">
-                        </div>
-                        <div class="form-group">
-                            <label for="weft-b">Weft Stops (Count)</label>
-                            <input type="number" id="weft-b" inputmode="numeric" placeholder="0" oninput="updateLiveEff('b')">
-                        </div>
-                        <div class="form-group">
-                            <label for="down-b">Downtime (Minit)</label>
-                            <input type="number" id="down-b" inputmode="decimal" placeholder="0" oninput="updateLiveEff('b')">
-                        </div>
-                    </div>
-                </div>
-
-                <div class="shift-box shift-c">
-                    <div class="shift-header">
-                        <span class="shift-title">Shift - C</span>
-                        <span class="eff-badge" id="eff-preview-c">Eff: 0.0%</span>
-                    </div>
-                    <div class="shift-inputs">
-                        <div class="form-group">
-                            <label for="prod-c">Production</label>
-                            <input type="number" step="0.01" id="prod-c" inputmode="decimal" placeholder="0" oninput="updateLiveEff('c')">
-                        </div>
-                        <div class="form-group">
-                            <label for="weft-c">Weft Stops (Count)</label>
-                            <input type="number" id="weft-c" inputmode="numeric" placeholder="0" oninput="updateLiveEff('c')">
-                        </div>
-                        <div class="form-group">
-                            <label for="down-c">Downtime (Minit)</label>
-                            <input type="number" id="down-c" inputmode="decimal" placeholder="0" oninput="updateLiveEff('c')">
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <!-- 24-hour production entry -->
+            <div class="shifts-grid" style="grid-template-columns:1fr;"><div class="shift-box shift-a">
+            <div class="shift-header"><span class="shift-title">24 Hours Production</span><span class="eff-badge" id="eff-preview-24">Eff: 0.0%</span></div>
+            <div class="shift-inputs">
+            <div class="form-group"><label for="prod-24">Production (24 Hours)</label><input type="number" step="0.01" id="prod-24" inputmode="decimal" placeholder="0" oninput="updateLiveEff('24')"></div>
+            <div class="form-group"><label for="weft-24">Weft Stops (Count)</label><input type="number" id="weft-24" inputmode="numeric" placeholder="0" oninput="updateLiveEff('24')"></div>
+            <div class="form-group"><label for="down-24">Downtime (Minutes / 24 Hours)</label><input type="number" id="down-24" inputmode="decimal" placeholder="0" oninput="updateLiveEff('24')"></div>
+            </div></div></div>
 
             <!-- Remarks at the very end -->
             <div class="form-group remarks-section">
@@ -1311,11 +1254,7 @@
                 <col style="width: 105px;">
                 <col style="width: 78px;">
                 <col style="width: 50px;">
-                <col style="width: 43px;"><col style="width: 43px;"><col style="width: 43px;">
-                <col style="width: 40px;"><col style="width: 40px;"><col style="width: 40px;">
-                <col style="width: 54px;"><col style="width: 54px;"><col style="width: 54px;">
-                <col style="width: 46px;"><col style="width: 46px;"><col style="width: 46px;">
-                <col style="width: 46px;"><col style="width: 46px;"><col style="width: 46px;">
+                <col style="width: 70px;"><col style="width: 60px;"><col style="width: 60px;"><col style="width: 65px;">
                 <col style="width: 70px;">
                 <col style="width: 82px;">
                 <col style="width: 72px;">
@@ -1325,38 +1264,18 @@
             </colgroup>
             <thead>
                 <tr>
-                    <th rowspan="2">Loom No.</th>
-                    <th rowspan="2">Item Name</th>
-                    <th rowspan="2">D/F Number</th>
-                    <th rowspan="2">RPM</th>
-                    <th colspan="3">Production</th>
-                    <th colspan="3">Weft Stops (Count)</th>
-                    <th colspan="3">Shift Efficiency (%)</th>
-                    <th colspan="3">Downtime (Minit)</th>
-                    <th colspan="3">Runing Time</th>
-                    <th rowspan="2">Total Production</th>
-                    <th rowspan="2">Total Efficiency</th>
-                    <th rowspan="2">Status</th>
-                    <th rowspan="2">Remarks</th>
-                    <th rowspan="2" id="action-th" class="no-print">Action</th>
+                    <th>Loom No.</th>
+                    <th>Item Name</th>
+                    <th>D/F Number</th>
+                    <th>RPM</th>
+                    <th>Production (24H)</th><th>Weft Stops</th><th>Efficiency (24H)</th><th>Downtime (Min)</th><th>Running Time (Min)</th>
+                    <th>Total Production</th>
+                    <th>Total Efficiency</th>
+                    <th>Status</th>
+                    <th>Remarks</th>
+                    <th id="action-th" class="no-print">Action</th>
                 </tr>
-                <tr>
-                    <th class="sub-th">A</th>
-                    <th class="sub-th">B</th>
-                    <th class="sub-th">C</th>
-                    <th class="sub-th">A</th>
-                    <th class="sub-th">B</th>
-                    <th class="sub-th">C</th>
-                    <th class="sub-th">A</th>
-                    <th class="sub-th">B</th>
-                    <th class="sub-th">C</th>
-                    <th class="sub-th">A</th>
-                    <th class="sub-th">B</th>
-                    <th class="sub-th">C</th>
-                    <th class="sub-th">A</th>
-                    <th class="sub-th">B</th>
-                    <th class="sub-th">C</th>
-                </tr>
+
             </thead>
             <tbody id="sheet-body">
                 <!-- Rows dynamically rendered here -->
@@ -1517,13 +1436,9 @@
                     <option value="">All M/C</option>
                 </select>
             </div>
-            <div class="form-group" style="min-width:135px;">
-                <label for="bu-filter-status">New / Cutting</label>
-                <select id="bu-filter-status" onchange="renderBeamUploadTable()">
-                    <option value="">All</option>
-                    <option value="New">New</option>
-                    <option value="Cutting">Cutting</option>
-                </select>
+            <div class="form-group" style="min-width:160px;">
+                <label for="bu-filter-df">DF Number</label>
+                <input type="text" id="bu-filter-df" placeholder="Search DF Number" oninput="renderBeamUploadTable()">
             </div>
             <button type="button" class="btn btn-print" onclick="hideBeamUploadPage()">Back</button>
         </div>
@@ -1589,7 +1504,7 @@
 
 <script>
     const FIREBASE_DB_URL = "https://weaving-production-default-rtdb.asia-southeast1.firebasedatabase.app";
-    const SHIFT_MINUTES = 480;
+    const SHIFT_MINUTES = 1440;
     const LOCAL_BACKUP_KEY = 'weaving_prod_cloud_cache_v2';
     let currentRole = null; // 'guest', 'entry', 'admin'
     let showAllDates = false;
@@ -1609,7 +1524,7 @@
             } catch (err) {}
         }
         if (currentRole === 'admin' &&
-            ['item-name','rpm','remarks','prod-a','prod-b','prod-c','weft-a','weft-b','weft-c','down-a','down-b','down-c'].includes(e.target.id)) {
+            ['item-name','rpm','remarks','prod-24','weft-24','down-24'].includes(e.target.id)) {
             adminEditedFields.add(e.target.id);
         }
     });
@@ -1806,8 +1721,7 @@
         if (!entryArea || !entryArea.contains(active)) return;
 
         const ids = ['entry-date','item-name','rpm',
-            'prod-a','weft-a','down-a','prod-b','weft-b','down-b',
-            'prod-c','weft-c','down-c','remarks'];
+            'prod-24','weft-24','down-24','remarks'];
         const fields = ids.map(id => document.getElementById(id)).filter(el =>
             el && !el.disabled && !el.readOnly && el.offsetParent !== null
         );
@@ -2089,17 +2003,15 @@
             document.getElementById('item-name').value = existing.itemName || latestItem;
             document.getElementById('rpm').value = existing.rpm || getLatestRpmForMachine(loomNo);
             document.getElementById('remarks').value = existing.remarks || '';
-            ['a', 'b', 'c'].forEach(s => {
-                const sh = (existing.shifts && existing.shifts[s]) || {};
-                document.getElementById('prod-' + s).value = sh.prod ?? '';
-                document.getElementById('weft-' + s).value = sh.weft ?? '';
-                document.getElementById('down-' + s).value = sh.down ?? '';
-                updateLiveEff(s);
-            });
+            const sh = get24HourShift(existing);
+            document.getElementById('prod-24').value = sh.prod ?? '';
+            document.getElementById('weft-24').value = sh.weft ?? '';
+            document.getElementById('down-24').value = sh.down ?? '';
+            updateLiveEff('24');
         } else {
             editingOriginalRecord = null;
             const prevRemarks = document.getElementById('remarks').value.trim();
-            const hasAnyShiftInput = ['a', 'b', 'c'].some(s =>
+            const hasAnyShiftInput = ['24'].some(s =>
                 document.getElementById('prod-' + s).value !== '' ||
                 document.getElementById('weft-' + s).value !== '' ||
                 document.getElementById('down-' + s).value !== ''
@@ -2117,7 +2029,7 @@
     }
 
     function resetShiftFieldsOnly() {
-        ['a', 'b', 'c'].forEach(s => {
+        ['24'].forEach(s => {
             document.getElementById('prod-' + s).value = '';
             document.getElementById('weft-' + s).value = '';
             document.getElementById('down-' + s).value = '';
@@ -2151,7 +2063,7 @@
         adminEditedFields.clear();
         document.getElementById('machine-dropdown').style.display = 'none';
         document.getElementById('remarks').value = '';
-        ['a', 'b', 'c'].forEach(s => {
+        ['24'].forEach(s => {
             document.getElementById('prod-' + s).value = '';
             document.getElementById('weft-' + s).value = '';
             document.getElementById('down-' + s).value = '';
@@ -2179,7 +2091,7 @@
         }
         document.getElementById('rpm').value = '';
         document.getElementById('remarks').value = '';
-        ['a', 'b', 'c'].forEach(s => {
+        ['24'].forEach(s => {
             document.getElementById('prod-' + s).value = '';
             document.getElementById('weft-' + s).value = '';
             document.getElementById('down-' + s).value = '';
@@ -2240,6 +2152,15 @@
         }
     }
 
+    function get24HourShift(record) {
+        const shifts = (record && record.shifts) || {};
+        if (shifts['24h']) return shifts['24h'];
+        const old = ['a','b','c'].map(k => shifts[k] || {});
+        const sumField = key => { const vals = old.map(x => x[key]).filter(v => v !== '' && v != null && Number.isFinite(Number(v))); return vals.length ? vals.reduce((sum,v) => sum + Number(v),0) : ''; };
+        const prod=sumField('prod'), weft=sumField('weft'), down=sumField('down'), run=sumField('run');
+        return {prod,weft,down,run,eff:run !== '' ? ((Number(run)/1440)*100).toFixed(1) : ''};
+    }
+
     async function saveEntry() {
         if (currentRole === 'guest') return;
 
@@ -2270,60 +2191,23 @@
         } catch (e) {}
         const remarks = editBase && !adminEditedFields.has('remarks') ? (editBase.remarks || '') : remarksInput;
 
-        const shifts = {};
-        let totalProd = 0;
-        let effSum = 0;
-        let effCount = 0;
-
-        ['a', 'b', 'c'].forEach(s => {
-            const prodRaw = document.getElementById('prod-' + s).value;
-            const weftRaw = document.getElementById('weft-' + s).value;
-            const downRaw = document.getElementById('down-' + s).value;
-            const oldShift = editBase && editBase.shifts && editBase.shifts[s] ? editBase.shifts[s] : null;
-
-            const prodChanged = !oldShift || adminEditedFields.has('prod-' + s);
-            const weftChanged = !oldShift || adminEditedFields.has('weft-' + s);
-            const downChanged = !oldShift || adminEditedFields.has('down-' + s);
-
-            const prodSource = oldShift && !prodChanged ? oldShift.prod : prodRaw;
-            const weftSource = oldShift && !weftChanged ? oldShift.weft : weftRaw;
-            const downSource = oldShift && !downChanged ? oldShift.down : downRaw;
-
-            const prod = prodSource !== '' && prodSource != null ? parseFloat(prodSource) : '';
-            const weft = weftSource !== '' && weftSource != null ? parseInt(weftSource, 10) : '';
-            let down = downSource !== '' && downSource != null ? Number(downSource) : '';
-            let run = oldShift && !prodChanged && !weftChanged && !downChanged ? oldShift.run : '';
-            let eff = oldShift && !prodChanged && !weftChanged && !downChanged ? oldShift.eff : '';
-
-            const prodNum = prodSource === '' || prodSource == null ? 0 : Number(prodSource);
-            const weftNum = weftSource === '' || weftSource == null ? 0 : Number(weftSource);
-            const rawDownNum = downSource === '' || downSource == null ? 0 : Number(downSource);
-
-            if (!(oldShift && !prodChanged && !weftChanged && !downChanged)) {
-                if (prodNum === 0 && weftNum === 0 && rawDownNum === 0) {
-                    down = downSource === '' || downSource == null ? '' : 0;
-                    run = 0;
-                    eff = '0.0';
-                } else if (downSource !== '' && downSource != null) {
-                    const downNum = Math.max(0, Math.min(SHIFT_MINUTES, rawDownNum));
-                    const runNum = SHIFT_MINUTES - downNum;
-                    const effNum = (runNum / SHIFT_MINUTES) * 100;
-                    down = downNum;
-                    run = runNum;
-                    eff = effNum.toFixed(1);
-                }
-            }
-
-            if (prod !== '' && !isNaN(prod)) totalProd += prod;
-            const effNum = eff !== '' && eff != null ? Number(eff) : NaN;
-            if (Number.isFinite(effNum)) {
-                effSum += effNum;
-                effCount++;
-            }
-            shifts[s] = { prod, weft, down, run, eff };
-        });
-
-        const totalEff = effCount > 0 ? (effSum / effCount).toFixed(1) + '%' : '-';
+        const oldShift = editBase ? get24HourShift(editBase) : null;
+        const prodRaw = document.getElementById('prod-24').value, weftRaw = document.getElementById('weft-24').value, downRaw = document.getElementById('down-24').value;
+        const prodChanged = !oldShift || adminEditedFields.has('prod-24'), weftChanged = !oldShift || adminEditedFields.has('weft-24'), downChanged = !oldShift || adminEditedFields.has('down-24');
+        const prodSource = oldShift && !prodChanged ? oldShift.prod : prodRaw, weftSource = oldShift && !weftChanged ? oldShift.weft : weftRaw, downSource = oldShift && !downChanged ? oldShift.down : downRaw;
+        const prod = prodSource !== '' && prodSource != null ? parseFloat(prodSource) : '';
+        const weft = weftSource !== '' && weftSource != null ? parseInt(weftSource, 10) : '';
+        let down = downSource !== '' && downSource != null ? Number(downSource) : '';
+        let run = oldShift && !prodChanged && !weftChanged && !downChanged ? oldShift.run : '';
+        let eff = oldShift && !prodChanged && !weftChanged && !downChanged ? oldShift.eff : '';
+        const prodNum = prodSource === '' || prodSource == null ? 0 : Number(prodSource), weftNum = weftSource === '' || weftSource == null ? 0 : Number(weftSource), rawDownNum = downSource === '' || downSource == null ? 0 : Number(downSource);
+        if (!(oldShift && !prodChanged && !weftChanged && !downChanged)) {
+            if (prodNum === 0 && weftNum === 0 && rawDownNum === 0) { down = downSource === '' || downSource == null ? '' : 0; run = 0; eff = '0.0'; }
+            else if (downSource !== '' && downSource != null) { down = Math.max(0, Math.min(SHIFT_MINUTES, rawDownNum)); run = SHIFT_MINUTES - down; eff = ((run / SHIFT_MINUTES) * 100).toFixed(1); }
+        }
+        const totalProd = prod !== '' && !isNaN(prod) ? prod : 0;
+        const shifts = { '24h': { prod, weft, down, run, eff } };
+        const totalEff = eff !== '' && eff != null ? Number(eff).toFixed(1) + '%' : '-';
 
         const record = {
             ...(editBase || existing || {}),
@@ -2392,12 +2276,11 @@
         document.getElementById('rpm').value = rec.rpm || '';
         document.getElementById('remarks').value = rec.remarks || '';
 
-        ['a', 'b', 'c'].forEach(s => {
-            document.getElementById('prod-' + s).value = rec.shifts[s].prod !== '' ? rec.shifts[s].prod : '';
-            document.getElementById('weft-' + s).value = rec.shifts[s].weft !== '' ? rec.shifts[s].weft : '';
-            document.getElementById('down-' + s).value = rec.shifts[s].down !== '' ? rec.shifts[s].down : '';
-            updateLiveEff(s);
-        });
+        const sh = get24HourShift(rec);
+        document.getElementById('prod-24').value = sh.prod ?? '';
+        document.getElementById('weft-24').value = sh.weft ?? '';
+        document.getElementById('down-24').value = sh.down ?? '';
+        updateLiveEff('24');
 
         document.getElementById('entry-section').scrollIntoView({ behavior: 'smooth' });
     }
@@ -2511,7 +2394,7 @@
         tbody.innerHTML = '';
         const records = getFilteredSheetRecords();
 
-        const colSpan = currentRole === 'admin' ? 24 : 23;
+        const colSpan = currentRole === 'admin' ? 14 : 13;
 
         if (records.length === 0) {
             const tr = document.createElement('tr');
@@ -2539,21 +2422,11 @@
                 <td>${escapeHtml(r.itemName || '-')}</td>
                 <td style="font-weight:700;">${escapeHtml(dfNumberDisplay)}</td>
                 <td>${escapeHtml(r.rpm || '-')}</td>
-                <td>${r.shifts.a.prod !== '' ? r.shifts.a.prod : '-'}</td>
-                <td>${r.shifts.b.prod !== '' ? r.shifts.b.prod : '-'}</td>
-                <td>${r.shifts.c.prod !== '' ? r.shifts.c.prod : '-'}</td>
-                <td>${r.shifts.a.weft !== '' ? r.shifts.a.weft : '-'}</td>
-                <td>${r.shifts.b.weft !== '' ? r.shifts.b.weft : '-'}</td>
-                <td>${r.shifts.c.weft !== '' ? r.shifts.c.weft : '-'}</td>
-                <td>${r.shifts.a.eff !== '' ? r.shifts.a.eff + '%' : '-'}</td>
-                <td>${r.shifts.b.eff !== '' ? r.shifts.b.eff + '%' : '-'}</td>
-                <td>${r.shifts.c.eff !== '' ? r.shifts.c.eff + '%' : '-'}</td>
-                <td>${r.shifts.a.down !== '' ? r.shifts.a.down : '-'}</td>
-                <td>${r.shifts.b.down !== '' ? r.shifts.b.down : '-'}</td>
-                <td>${r.shifts.c.down !== '' ? r.shifts.c.down : '-'}</td>
-                <td>${r.shifts.a.run !== '' ? r.shifts.a.run : '-'}</td>
-                <td>${r.shifts.b.run !== '' ? r.shifts.b.run : '-'}</td>
-                <td>${r.shifts.c.run !== '' ? r.shifts.c.run : '-'}</td>
+                <td>${get24HourShift(r).prod !== '' ? get24HourShift(r).prod : '-'}</td>
+                <td>${get24HourShift(r).weft !== '' ? get24HourShift(r).weft : '-'}</td>
+                <td>${get24HourShift(r).eff !== '' ? get24HourShift(r).eff + '%' : '-'}</td>
+                <td>${get24HourShift(r).down !== '' ? get24HourShift(r).down : '-'}</td>
+                <td>${get24HourShift(r).run !== '' ? get24HourShift(r).run : '-'}</td>
                 <td class="total-col">${r.totalProd}</td>
                 <td class="${effCellClass}">${r.totalEff}</td>
                 <td class="${statusCellClass}">${statusInfo.label}</td>
@@ -2618,14 +2491,14 @@
     }
 
     function analyzeRecordMachineState(r) {
-        const shifts = r.shifts || {};
+        const shifts = { '24h': get24HourShift(r) };
         let totalRun = 0;
         let totalDown = 0;
         let totalWeft = 0;
         const activeShifts = [];
         const stoppedShifts = [];
 
-        ['a', 'b', 'c'].forEach(s => {
+        ['24h'].forEach(s => {
             const sh = shifts[s] || {};
             const p = Number(sh.prod) || 0;
             const w = Number(sh.weft) || 0;
@@ -2637,9 +2510,9 @@
 
             if (p > 0 || runVal > 0) {
                 totalRun += runVal;
-                activeShifts.push(s.toUpperCase());
+                activeShifts.push('24 Hours');
             } else if (d > 0 || w > 0) {
-                stoppedShifts.push(s.toUpperCase());
+                stoppedShifts.push('24 Hours');
             }
         });
 
@@ -2741,7 +2614,7 @@
             return Number(r.totalProd);
         }
         const sh = (r && r.shifts) || {};
-        return ['a', 'b', 'c'].reduce((sum, k) => sum + (Number(sh[k] && sh[k].prod) || 0), 0);
+        return Number(get24HourShift(r).prod) || 0;
     }
 
     function renderItemWise(preserveOpenBox = false) {
@@ -2909,11 +2782,7 @@
 
         const headers = [
             'Date', 'Loom No.', 'Item Name', 'D/F Number', 'RPM',
-            'Prod A', 'Prod B', 'Prod C',
-            'Weft Stops A', 'Weft Stops B', 'Weft Stops C',
-            'Eff (%) A', 'Eff (%) B', 'Eff (%) C',
-            'Downtime A', 'Downtime B', 'Downtime C',
-            'Running Time A', 'Running Time B', 'Running Time C',
+            'Production (24H)', 'Weft Stops (24H)', 'Efficiency (24H)', 'Downtime (24H)', 'Running Time (24H)',
             'Total Production', 'Total Efficiency', 'Status', 'Remarks'
         ];
 
@@ -2923,11 +2792,7 @@
             `"${(r.itemName || '').replace(/"/g, '""')}"`,
             `"${(r.dfNumber || getBeamInfoForLoom(r.loomNo, r.date).dfNumber || '').replace(/"/g, '""')}"`,
             r.rpm || '',
-            r.shifts.a.prod, r.shifts.b.prod, r.shifts.c.prod,
-            r.shifts.a.weft, r.shifts.b.weft, r.shifts.c.weft,
-            r.shifts.a.eff, r.shifts.b.eff, r.shifts.c.eff,
-            r.shifts.a.down, r.shifts.b.down, r.shifts.c.down,
-            r.shifts.a.run, r.shifts.b.run, r.shifts.c.run,
+            get24HourShift(r).prod, get24HourShift(r).weft, get24HourShift(r).eff, get24HourShift(r).down, get24HourShift(r).run,
             r.totalProd,
             r.totalEff,
             getEfficiencyStatusInfo(r.totalEff).label,
@@ -4435,11 +4300,11 @@
 
 
         const filterLoom = document.getElementById('bu-filter-loom')?.value || '';
-        const filterStatus = document.getElementById('bu-filter-status')?.value || '';
+        const filterDf = (document.getElementById('bu-filter-df')?.value || '').trim().toLowerCase();
 
         const filtered = cachedBeamRecords.filter(r => {
             if (filterLoom && String(r.loomNo || '').trim() !== filterLoom) return false;
-            if (filterStatus && String(r.newOrCutting || 'New') !== filterStatus) return false;
+            if (filterDf && !String(r.dfNumber || '').toLowerCase().includes(filterDf)) return false;
             return true;
         });
 
