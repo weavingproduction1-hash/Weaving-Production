@@ -23,6 +23,9 @@
             padding: 0;
         }
 
+        html, body {
+            overscroll-behavior-y: contain;
+        }
         body {
             font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
             background-color: var(--bg-page);
@@ -828,7 +831,7 @@
 
         .date-input-wrap { position: relative; display: flex; align-items: center; gap: 4px; min-width: 0; }
         .date-input-wrap > input[type="text"] { min-width: 0; width: 100%; padding-right: 30px; }
-        .cal-trigger-box { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; border-radius: 4px; background: #f1f5f9; border: 1px solid #cbd5e1; font-size: 13px; cursor: pointer; overflow: hidden; }
+        .cal-trigger-box { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center; border-radius: 4px; background: #f1f5f9; border: 1px solid #cbd5e1; font-size: 13px; cursor: pointer; overflow: hidden; z-index: 3; }
         .cal-trigger-box input[type="date"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; border: 0; margin: 0; padding: 0; }
         .bu-date-cell-wrap { position: relative; display: flex; align-items: center; min-width: 132px; }
         .bu-date-cell-wrap input[type="text"] { width: 100%; min-width: 128px; padding-right: 28px; color: #0f172a !important; background: #ffffff !important; font-size: 11px; }
@@ -1116,17 +1119,24 @@
         .beam-table th:first-child, .beam-table td:first-child {
             position: sticky; left: 0; z-index: 3; background: #fff;
         }
-        #data-table thead th:first-child,
-        .stop-records-table thead th:first-child,
-        .beam-table thead th:first-child {
-            z-index: 7; background: var(--header-bg, #e2e8f0);
-        }
         #data-table thead th, .stop-records-table thead th,
         .beam-table thead th, #item-wise-table thead th {
             position: sticky; top: 0; z-index: 5;
         }
         #data-table thead tr:nth-child(2) th,
-        .beam-table thead tr:nth-child(2) th { top: 28px; }
+        .beam-table thead tr:nth-child(2) th {
+            top: 28px;
+            z-index: 5;
+        }
+        #data-table thead tr:first-child th:first-child,
+        .stop-records-table thead tr:first-child th:first-child,
+        .beam-table thead tr:first-child th:first-child {
+            position: sticky;
+            left: 0;
+            top: 0;
+            z-index: 10 !important;
+            background: var(--header-bg, #f1f5f9) !important;
+        }
 
     </style>
 </head>
@@ -1196,14 +1206,71 @@
                 </div>
             </div>
 
-            <!-- 24-hour production entry -->
-            <div class="shifts-grid" style="grid-template-columns:1fr;"><div class="shift-box shift-a">
-            <div class="shift-header"><span class="shift-title">24 Hours Production</span><span class="eff-badge" id="eff-preview-24">Eff: 0.0%</span></div>
-            <div class="shift-inputs">
-            <div class="form-group"><label for="prod-24">Production (24 Hours)</label><input type="number" step="0.01" id="prod-24" inputmode="decimal" placeholder="0" oninput="updateLiveEff('24')"></div>
-            <div class="form-group"><label for="weft-24">Weft Stops (Count)</label><input type="number" id="weft-24" inputmode="numeric" placeholder="0" oninput="updateLiveEff('24')"></div>
-            <div class="form-group"><label for="down-24">Downtime (Minutes / 24 Hours)</label><input type="number" id="down-24" inputmode="decimal" placeholder="0" oninput="updateLiveEff('24')"></div>
-            </div></div></div>
+            <!-- 3 Shifts Grid (3 fields per shift: Production, Weft Stops, Downtime) -->
+            <div class="shifts-grid">
+                <div class="shift-box shift-a">
+                    <div class="shift-header">
+                        <span class="shift-title">Shift - A</span>
+                        <span class="eff-badge" id="eff-preview-a">Eff: 0.0%</span>
+                    </div>
+                    <div class="shift-inputs">
+                        <div class="form-group">
+                            <label for="prod-a">Production</label>
+                            <input type="number" step="0.01" id="prod-a" inputmode="decimal" placeholder="0" oninput="updateLiveEff('a')">
+                        </div>
+                        <div class="form-group">
+                            <label for="weft-a">Weft Stops (Count)</label>
+                            <input type="number" id="weft-a" inputmode="numeric" placeholder="0" oninput="updateLiveEff('a')">
+                        </div>
+                        <div class="form-group">
+                            <label for="down-a">Downtime (Minit)</label>
+                            <input type="number" id="down-a" inputmode="decimal" placeholder="0" oninput="updateLiveEff('a')">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="shift-box shift-b">
+                    <div class="shift-header">
+                        <span class="shift-title">Shift - B</span>
+                        <span class="eff-badge" id="eff-preview-b">Eff: 0.0%</span>
+                    </div>
+                    <div class="shift-inputs">
+                        <div class="form-group">
+                            <label for="prod-b">Production</label>
+                            <input type="number" step="0.01" id="prod-b" inputmode="decimal" placeholder="0" oninput="updateLiveEff('b')">
+                        </div>
+                        <div class="form-group">
+                            <label for="weft-b">Weft Stops (Count)</label>
+                            <input type="number" id="weft-b" inputmode="numeric" placeholder="0" oninput="updateLiveEff('b')">
+                        </div>
+                        <div class="form-group">
+                            <label for="down-b">Downtime (Minit)</label>
+                            <input type="number" id="down-b" inputmode="decimal" placeholder="0" oninput="updateLiveEff('b')">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="shift-box shift-c">
+                    <div class="shift-header">
+                        <span class="shift-title">Shift - C</span>
+                        <span class="eff-badge" id="eff-preview-c">Eff: 0.0%</span>
+                    </div>
+                    <div class="shift-inputs">
+                        <div class="form-group">
+                            <label for="prod-c">Production</label>
+                            <input type="number" step="0.01" id="prod-c" inputmode="decimal" placeholder="0" oninput="updateLiveEff('c')">
+                        </div>
+                        <div class="form-group">
+                            <label for="weft-c">Weft Stops (Count)</label>
+                            <input type="number" id="weft-c" inputmode="numeric" placeholder="0" oninput="updateLiveEff('c')">
+                        </div>
+                        <div class="form-group">
+                            <label for="down-c">Downtime (Minit)</label>
+                            <input type="number" id="down-c" inputmode="decimal" placeholder="0" oninput="updateLiveEff('c')">
+                        </div>
+                    </div>
+                </div>
+            </div>
 
             <!-- Remarks at the very end -->
             <div class="form-group remarks-section">
@@ -1254,7 +1321,11 @@
                 <col style="width: 105px;">
                 <col style="width: 78px;">
                 <col style="width: 50px;">
-                <col style="width: 70px;"><col style="width: 60px;"><col style="width: 60px;"><col style="width: 65px;">
+                <col style="width: 43px;"><col style="width: 43px;"><col style="width: 43px;">
+                <col style="width: 40px;"><col style="width: 40px;"><col style="width: 40px;">
+                <col style="width: 54px;"><col style="width: 54px;"><col style="width: 54px;">
+                <col style="width: 46px;"><col style="width: 46px;"><col style="width: 46px;">
+                <col style="width: 46px;"><col style="width: 46px;"><col style="width: 46px;">
                 <col style="width: 70px;">
                 <col style="width: 82px;">
                 <col style="width: 72px;">
@@ -1264,18 +1335,38 @@
             </colgroup>
             <thead>
                 <tr>
-                    <th>Loom No.</th>
-                    <th>Item Name</th>
-                    <th>D/F Number</th>
-                    <th>RPM</th>
-                    <th>Production (24H)</th><th>Weft Stops</th><th>Efficiency (24H)</th><th>Downtime (Min)</th><th>Running Time (Min)</th>
-                    <th>Total Production</th>
-                    <th>Total Efficiency</th>
-                    <th>Status</th>
-                    <th>Remarks</th>
-                    <th id="action-th" class="no-print">Action</th>
+                    <th rowspan="2">Loom No.</th>
+                    <th rowspan="2">Item Name</th>
+                    <th rowspan="2">D/F Number</th>
+                    <th rowspan="2">RPM</th>
+                    <th colspan="3">Production</th>
+                    <th colspan="3">Weft Stops (Count)</th>
+                    <th colspan="3">Shift Efficiency (%)</th>
+                    <th colspan="3">Downtime (Minit)</th>
+                    <th colspan="3">Runing Time</th>
+                    <th rowspan="2">Total Production</th>
+                    <th rowspan="2">Total Efficiency</th>
+                    <th rowspan="2">Status</th>
+                    <th rowspan="2">Remarks</th>
+                    <th rowspan="2" id="action-th" class="no-print">Action</th>
                 </tr>
-
+                <tr>
+                    <th class="sub-th">A</th>
+                    <th class="sub-th">B</th>
+                    <th class="sub-th">C</th>
+                    <th class="sub-th">A</th>
+                    <th class="sub-th">B</th>
+                    <th class="sub-th">C</th>
+                    <th class="sub-th">A</th>
+                    <th class="sub-th">B</th>
+                    <th class="sub-th">C</th>
+                    <th class="sub-th">A</th>
+                    <th class="sub-th">B</th>
+                    <th class="sub-th">C</th>
+                    <th class="sub-th">A</th>
+                    <th class="sub-th">B</th>
+                    <th class="sub-th">C</th>
+                </tr>
             </thead>
             <tbody id="sheet-body">
                 <!-- Rows dynamically rendered here -->
@@ -1436,9 +1527,13 @@
                     <option value="">All M/C</option>
                 </select>
             </div>
-            <div class="form-group" style="min-width:160px;">
-                <label for="bu-filter-df">DF Number</label>
-                <input type="text" id="bu-filter-df" placeholder="Search DF Number" oninput="renderBeamUploadTable()">
+            <div class="form-group" style="min-width:135px;">
+                <label for="bu-filter-status">New / Cutting</label>
+                <select id="bu-filter-status" onchange="renderBeamUploadTable()">
+                    <option value="">All</option>
+                    <option value="New">New</option>
+                    <option value="Cutting">Cutting</option>
+                </select>
             </div>
             <button type="button" class="btn btn-print" onclick="hideBeamUploadPage()">Back</button>
         </div>
@@ -1504,7 +1599,7 @@
 
 <script>
     const FIREBASE_DB_URL = "https://weaving-production-default-rtdb.asia-southeast1.firebasedatabase.app";
-    const SHIFT_MINUTES = 1440;
+    const SHIFT_MINUTES = 480;
     const LOCAL_BACKUP_KEY = 'weaving_prod_cloud_cache_v2';
     let currentRole = null; // 'guest', 'entry', 'admin'
     let showAllDates = false;
@@ -1524,7 +1619,7 @@
             } catch (err) {}
         }
         if (currentRole === 'admin' &&
-            ['item-name','rpm','remarks','prod-24','weft-24','down-24'].includes(e.target.id)) {
+            ['item-name','rpm','remarks','prod-a','prod-b','prod-c','weft-a','weft-b','weft-c','down-a','down-b','down-c'].includes(e.target.id)) {
             adminEditedFields.add(e.target.id);
         }
     });
@@ -1691,6 +1786,7 @@
         } catch (e) {}
         renderTable();
         fetchCloudRecords();
+        fetchStopMachineRecords();
         fetchBeamUploadRecords();
 
         if (syncTimer) clearInterval(syncTimer);
@@ -1721,7 +1817,8 @@
         if (!entryArea || !entryArea.contains(active)) return;
 
         const ids = ['entry-date','item-name','rpm',
-            'prod-24','weft-24','down-24','remarks'];
+            'prod-a','weft-a','down-a','prod-b','weft-b','down-b',
+            'prod-c','weft-c','down-c','remarks'];
         const fields = ids.map(id => document.getElementById(id)).filter(el =>
             el && !el.disabled && !el.readOnly && el.offsetParent !== null
         );
@@ -1835,14 +1932,27 @@
     }
 
     function getISODate(inputId) {
-        const value = document.getElementById(inputId).value.trim();
+        const el = document.getElementById(inputId);
+        if (!el) return '';
+        const value = el.value.trim();
         if (!value) return '';
         const match = value.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})$/);
-        if (!match) return '';
-        const day = Number(match[1]), month = Number(match[2]), year = Number(match[3]);
-        const date = new Date(Date.UTC(year, month - 1, day));
-        if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) return '';
-        return `${String(year).padStart(4,'0')}-${String(month).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+        if (match) {
+            const day = Number(match[1]), month = Number(match[2]), year = Number(match[3]);
+            const date = new Date(Date.UTC(year, month - 1, day));
+            if (date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day) {
+                return `${String(year).padStart(4,'0')}-${String(month).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+            }
+        }
+        const isoMatch = value.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/);
+        if (isoMatch) {
+            const year = Number(isoMatch[1]), month = Number(isoMatch[2]), day = Number(isoMatch[3]);
+            const date = new Date(Date.UTC(year, month - 1, day));
+            if (date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day) {
+                return `${String(year).padStart(4,'0')}-${String(month).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+            }
+        }
+        return '';
     }
 
     function setDateInput(inputId, isoDate) {
@@ -1877,6 +1987,9 @@
             formatted = digits.slice(0, 2) + '-' + digits.slice(2);
         }
         el.value = formatted;
+        if (el.id === 'filter-date' && formatted.length === 10 && getISODate('filter-date')) {
+            filterByDate();
+        }
     }
 
     function datePickerChanged(pickerId, textId, target) {
@@ -1886,7 +1999,6 @@
         const txt = document.getElementById(textId);
         if (txt) {
             txt.dataset.isoDate = iso;
-            txt.dispatchEvent(new Event('input', { bubbles: true }));
         }
         if (target === 'entry') checkExistingRecord();
         else if (target === 'filter') filterByDate();
@@ -2003,15 +2115,17 @@
             document.getElementById('item-name').value = existing.itemName || latestItem;
             document.getElementById('rpm').value = existing.rpm || getLatestRpmForMachine(loomNo);
             document.getElementById('remarks').value = existing.remarks || '';
-            const sh = get24HourShift(existing);
-            document.getElementById('prod-24').value = sh.prod ?? '';
-            document.getElementById('weft-24').value = sh.weft ?? '';
-            document.getElementById('down-24').value = sh.down ?? '';
-            updateLiveEff('24');
+            ['a', 'b', 'c'].forEach(s => {
+                const sh = (existing.shifts && existing.shifts[s]) || {};
+                document.getElementById('prod-' + s).value = sh.prod ?? '';
+                document.getElementById('weft-' + s).value = sh.weft ?? '';
+                document.getElementById('down-' + s).value = sh.down ?? '';
+                updateLiveEff(s);
+            });
         } else {
             editingOriginalRecord = null;
             const prevRemarks = document.getElementById('remarks').value.trim();
-            const hasAnyShiftInput = ['24'].some(s =>
+            const hasAnyShiftInput = ['a', 'b', 'c'].some(s =>
                 document.getElementById('prod-' + s).value !== '' ||
                 document.getElementById('weft-' + s).value !== '' ||
                 document.getElementById('down-' + s).value !== ''
@@ -2029,7 +2143,7 @@
     }
 
     function resetShiftFieldsOnly() {
-        ['24'].forEach(s => {
+        ['a', 'b', 'c'].forEach(s => {
             document.getElementById('prod-' + s).value = '';
             document.getElementById('weft-' + s).value = '';
             document.getElementById('down-' + s).value = '';
@@ -2063,7 +2177,7 @@
         adminEditedFields.clear();
         document.getElementById('machine-dropdown').style.display = 'none';
         document.getElementById('remarks').value = '';
-        ['24'].forEach(s => {
+        ['a', 'b', 'c'].forEach(s => {
             document.getElementById('prod-' + s).value = '';
             document.getElementById('weft-' + s).value = '';
             document.getElementById('down-' + s).value = '';
@@ -2091,7 +2205,7 @@
         }
         document.getElementById('rpm').value = '';
         document.getElementById('remarks').value = '';
-        ['24'].forEach(s => {
+        ['a', 'b', 'c'].forEach(s => {
             document.getElementById('prod-' + s).value = '';
             document.getElementById('weft-' + s).value = '';
             document.getElementById('down-' + s).value = '';
@@ -2112,13 +2226,20 @@
 
     async function fetchCloudRecords() {
         try {
-            const res = await fetch(`${FIREBASE_DB_URL}/production_records.json`);
+            const res = await fetch(`${FIREBASE_DB_URL}/production_records.json?t=${Date.now()}`, { cache: 'no-store' });
             if (!res.ok) throw new Error('Network error');
             const data = await res.json();
-            const list = data ? Object.values(data) : [];
-            list.sort((a, b) => a.loomNo - b.loomNo);
+            const list = data && typeof data === 'object'
+                ? (Array.isArray(data) ? data.filter(Boolean) : Object.values(data).filter(Boolean))
+                : [];
+            if (list.length === 0 && cachedRecords.length > 0) {
+                setSyncIndicator(false);
+                renderTable();
+                return;
+            }
+            list.sort((a, b) => (Number(a.loomNo) || 0) - (Number(b.loomNo) || 0));
             cachedRecords = list;
-            localStorage.setItem(LOCAL_BACKUP_KEY, JSON.stringify(cachedRecords));
+            try { localStorage.setItem(LOCAL_BACKUP_KEY, JSON.stringify(cachedRecords)); } catch (e) {}
             setSyncIndicator(true);
 
             // Refresh the open Production Details entry form after the latest
@@ -2152,15 +2273,6 @@
         }
     }
 
-    function get24HourShift(record) {
-        const shifts = (record && record.shifts) || {};
-        if (shifts['24h']) return shifts['24h'];
-        const old = ['a','b','c'].map(k => shifts[k] || {});
-        const sumField = key => { const vals = old.map(x => x[key]).filter(v => v !== '' && v != null && Number.isFinite(Number(v))); return vals.length ? vals.reduce((sum,v) => sum + Number(v),0) : ''; };
-        const prod=sumField('prod'), weft=sumField('weft'), down=sumField('down'), run=sumField('run');
-        return {prod,weft,down,run,eff:run !== '' ? ((Number(run)/1440)*100).toFixed(1) : ''};
-    }
-
     async function saveEntry() {
         if (currentRole === 'guest') return;
 
@@ -2191,23 +2303,60 @@
         } catch (e) {}
         const remarks = editBase && !adminEditedFields.has('remarks') ? (editBase.remarks || '') : remarksInput;
 
-        const oldShift = editBase ? get24HourShift(editBase) : null;
-        const prodRaw = document.getElementById('prod-24').value, weftRaw = document.getElementById('weft-24').value, downRaw = document.getElementById('down-24').value;
-        const prodChanged = !oldShift || adminEditedFields.has('prod-24'), weftChanged = !oldShift || adminEditedFields.has('weft-24'), downChanged = !oldShift || adminEditedFields.has('down-24');
-        const prodSource = oldShift && !prodChanged ? oldShift.prod : prodRaw, weftSource = oldShift && !weftChanged ? oldShift.weft : weftRaw, downSource = oldShift && !downChanged ? oldShift.down : downRaw;
-        const prod = prodSource !== '' && prodSource != null ? parseFloat(prodSource) : '';
-        const weft = weftSource !== '' && weftSource != null ? parseInt(weftSource, 10) : '';
-        let down = downSource !== '' && downSource != null ? Number(downSource) : '';
-        let run = oldShift && !prodChanged && !weftChanged && !downChanged ? oldShift.run : '';
-        let eff = oldShift && !prodChanged && !weftChanged && !downChanged ? oldShift.eff : '';
-        const prodNum = prodSource === '' || prodSource == null ? 0 : Number(prodSource), weftNum = weftSource === '' || weftSource == null ? 0 : Number(weftSource), rawDownNum = downSource === '' || downSource == null ? 0 : Number(downSource);
-        if (!(oldShift && !prodChanged && !weftChanged && !downChanged)) {
-            if (prodNum === 0 && weftNum === 0 && rawDownNum === 0) { down = downSource === '' || downSource == null ? '' : 0; run = 0; eff = '0.0'; }
-            else if (downSource !== '' && downSource != null) { down = Math.max(0, Math.min(SHIFT_MINUTES, rawDownNum)); run = SHIFT_MINUTES - down; eff = ((run / SHIFT_MINUTES) * 100).toFixed(1); }
-        }
-        const totalProd = prod !== '' && !isNaN(prod) ? prod : 0;
-        const shifts = { '24h': { prod, weft, down, run, eff } };
-        const totalEff = eff !== '' && eff != null ? Number(eff).toFixed(1) + '%' : '-';
+        const shifts = {};
+        let totalProd = 0;
+        let effSum = 0;
+        let effCount = 0;
+
+        ['a', 'b', 'c'].forEach(s => {
+            const prodRaw = document.getElementById('prod-' + s).value;
+            const weftRaw = document.getElementById('weft-' + s).value;
+            const downRaw = document.getElementById('down-' + s).value;
+            const oldShift = editBase && editBase.shifts && editBase.shifts[s] ? editBase.shifts[s] : null;
+
+            const prodChanged = !oldShift || adminEditedFields.has('prod-' + s);
+            const weftChanged = !oldShift || adminEditedFields.has('weft-' + s);
+            const downChanged = !oldShift || adminEditedFields.has('down-' + s);
+
+            const prodSource = oldShift && !prodChanged ? oldShift.prod : prodRaw;
+            const weftSource = oldShift && !weftChanged ? oldShift.weft : weftRaw;
+            const downSource = oldShift && !downChanged ? oldShift.down : downRaw;
+
+            const prod = prodSource !== '' && prodSource != null ? parseFloat(prodSource) : '';
+            const weft = weftSource !== '' && weftSource != null ? parseInt(weftSource, 10) : '';
+            let down = downSource !== '' && downSource != null ? Number(downSource) : '';
+            let run = oldShift && !prodChanged && !weftChanged && !downChanged ? oldShift.run : '';
+            let eff = oldShift && !prodChanged && !weftChanged && !downChanged ? oldShift.eff : '';
+
+            const prodNum = prodSource === '' || prodSource == null ? 0 : Number(prodSource);
+            const weftNum = weftSource === '' || weftSource == null ? 0 : Number(weftSource);
+            const rawDownNum = downSource === '' || downSource == null ? 0 : Number(downSource);
+
+            if (!(oldShift && !prodChanged && !weftChanged && !downChanged)) {
+                if (prodNum === 0 && weftNum === 0 && rawDownNum === 0) {
+                    down = downSource === '' || downSource == null ? '' : 0;
+                    run = 0;
+                    eff = '0.0';
+                } else if (downSource !== '' && downSource != null) {
+                    const downNum = Math.max(0, Math.min(SHIFT_MINUTES, rawDownNum));
+                    const runNum = SHIFT_MINUTES - downNum;
+                    const effNum = (runNum / SHIFT_MINUTES) * 100;
+                    down = downNum;
+                    run = runNum;
+                    eff = effNum.toFixed(1);
+                }
+            }
+
+            if (prod !== '' && !isNaN(prod)) totalProd += prod;
+            const effNum = eff !== '' && eff != null ? Number(eff) : NaN;
+            if (Number.isFinite(effNum)) {
+                effSum += effNum;
+                effCount++;
+            }
+            shifts[s] = { prod, weft, down, run, eff };
+        });
+
+        const totalEff = effCount > 0 ? (effSum / effCount).toFixed(1) + '%' : '-';
 
         const record = {
             ...(editBase || existing || {}),
@@ -2276,11 +2425,12 @@
         document.getElementById('rpm').value = rec.rpm || '';
         document.getElementById('remarks').value = rec.remarks || '';
 
-        const sh = get24HourShift(rec);
-        document.getElementById('prod-24').value = sh.prod ?? '';
-        document.getElementById('weft-24').value = sh.weft ?? '';
-        document.getElementById('down-24').value = sh.down ?? '';
-        updateLiveEff('24');
+        ['a', 'b', 'c'].forEach(s => {
+            document.getElementById('prod-' + s).value = rec.shifts[s].prod !== '' ? rec.shifts[s].prod : '';
+            document.getElementById('weft-' + s).value = rec.shifts[s].weft !== '' ? rec.shifts[s].weft : '';
+            document.getElementById('down-' + s).value = rec.shifts[s].down !== '' ? rec.shifts[s].down : '';
+            updateLiveEff(s);
+        });
 
         document.getElementById('entry-section').scrollIntoView({ behavior: 'smooth' });
     }
@@ -2307,28 +2457,34 @@
     }
 
     function filterByDate() {
-        const rawDate = document.getElementById('filter-date').value.trim();
-        const validDate = getISODate('filter-date');
+        const rawEl = document.getElementById('filter-date');
+        const rawDate = rawEl ? rawEl.value.trim() : '';
+        const pickerVal = document.getElementById('filter-date-picker')?.value || '';
+        const validDate = getISODate('filter-date') || pickerVal;
         if (rawDate && !validDate) { alert('Please enter a valid date as DD-MM-YYYY.'); return; }
         if (validDate) setDateInput('filter-date', validDate);
         showAllDates = false;
         const btn = document.getElementById('btn-all-dates');
         if (btn) btn.classList.remove('active');
         renderTable();
+        if (!cachedRecords.length) fetchCloudRecords();
     }
 
     function toggleAllDates() {
         showAllDates = !showAllDates;
         const btn = document.getElementById('btn-all-dates');
-        if (showAllDates) {
-            btn.classList.add('active');
-        } else {
-            btn.classList.remove('active');
-            if (!getISODate('filter-date')) {
-                setDateInput('filter-date', todayStr);
+        if (btn) {
+            if (showAllDates) {
+                btn.classList.add('active');
+            } else {
+                btn.classList.remove('active');
+                if (!getISODate('filter-date')) {
+                    setDateInput('filter-date', todayStr);
+                }
             }
         }
         renderTable();
+        if (!cachedRecords.length) fetchCloudRecords();
     }
 
     let sheetStatusFilter = null;
@@ -2359,6 +2515,12 @@
     }
 
     function getFilteredSheetRecords() {
+        if (!cachedRecords.length) {
+            try {
+                const stored = JSON.parse(localStorage.getItem(LOCAL_BACKUP_KEY));
+                if (Array.isArray(stored) && stored.length) cachedRecords = stored;
+            } catch (e) {}
+        }
         const selectedDate = getISODate('filter-date');
         let records = [...cachedRecords];
 
@@ -2394,7 +2556,7 @@
         tbody.innerHTML = '';
         const records = getFilteredSheetRecords();
 
-        const colSpan = currentRole === 'admin' ? 14 : 13;
+        const colSpan = currentRole === 'admin' ? 24 : 23;
 
         if (records.length === 0) {
             const tr = document.createElement('tr');
@@ -2417,18 +2579,33 @@
                 ? `<td class="no-print"><div class="action-btns"><button class="edit-btn" onclick="editRecord('${r.id}')">Edit</button><button class="del-btn" onclick="deleteRecord('${r.id}')">Del</button></div></td>`
                 : '';
 
+            const shA = (r.shifts && r.shifts.a) || {};
+            const shB = (r.shifts && r.shifts.b) || {};
+            const shC = (r.shifts && r.shifts.c) || {};
+            const cellVal = (v, suffix = '') => (v !== '' && v != null ? `${v}${suffix}` : '-');
+
             tr.innerHTML = `
                 <td style="font-weight:700;">${loomLabel}</td>
                 <td>${escapeHtml(r.itemName || '-')}</td>
                 <td style="font-weight:700;">${escapeHtml(dfNumberDisplay)}</td>
                 <td>${escapeHtml(r.rpm || '-')}</td>
-                <td>${get24HourShift(r).prod !== '' ? get24HourShift(r).prod : '-'}</td>
-                <td>${get24HourShift(r).weft !== '' ? get24HourShift(r).weft : '-'}</td>
-                <td>${get24HourShift(r).eff !== '' ? get24HourShift(r).eff + '%' : '-'}</td>
-                <td>${get24HourShift(r).down !== '' ? get24HourShift(r).down : '-'}</td>
-                <td>${get24HourShift(r).run !== '' ? get24HourShift(r).run : '-'}</td>
-                <td class="total-col">${r.totalProd}</td>
-                <td class="${effCellClass}">${r.totalEff}</td>
+                <td>${cellVal(shA.prod)}</td>
+                <td>${cellVal(shB.prod)}</td>
+                <td>${cellVal(shC.prod)}</td>
+                <td>${cellVal(shA.weft)}</td>
+                <td>${cellVal(shB.weft)}</td>
+                <td>${cellVal(shC.weft)}</td>
+                <td>${cellVal(shA.eff, '%')}</td>
+                <td>${cellVal(shB.eff, '%')}</td>
+                <td>${cellVal(shC.eff, '%')}</td>
+                <td>${cellVal(shA.down)}</td>
+                <td>${cellVal(shB.down)}</td>
+                <td>${cellVal(shC.down)}</td>
+                <td>${cellVal(shA.run)}</td>
+                <td>${cellVal(shB.run)}</td>
+                <td>${cellVal(shC.run)}</td>
+                <td class="total-col">${r.totalProd ?? 0}</td>
+                <td class="${effCellClass}">${r.totalEff || '-'}</td>
                 <td class="${statusCellClass}">${statusInfo.label}</td>
                 <td>${escapeHtml(r.remarks || '-')}</td>
                 ${actionCell}
@@ -2437,10 +2614,44 @@
         });
     }
 
-    window.addEventListener('pageshow', enforceGuestEntryLock);
+    function refreshAllPagesOnWake() {
+        enforceGuestEntryLock();
+        if (currentRole) {
+            try {
+                const storedProd = JSON.parse(localStorage.getItem(LOCAL_BACKUP_KEY));
+                if (Array.isArray(storedProd) && storedProd.length && !cachedRecords.length) cachedRecords = storedProd;
+            } catch (e) {}
+            try {
+                const storedStop = JSON.parse(localStorage.getItem(STOP_RECORDS_KEY));
+                if (Array.isArray(storedStop) && storedStop.length && !cachedStopRecords.length) cachedStopRecords = storedStop;
+            } catch (e) {}
+            try {
+                const storedBeam = JSON.parse(localStorage.getItem(BEAM_UPLOAD_KEY));
+                if (Array.isArray(storedBeam) && storedBeam.length && !cachedBeamRecords.length) cachedBeamRecords = storedBeam;
+            } catch (e) {}
+
+            renderTable();
+            if (document.getElementById('stop-machine-page') && document.getElementById('stop-machine-page').style.display === 'block') {
+                renderStopMachineTable();
+            }
+            if (document.getElementById('beam-upload-page') && document.getElementById('beam-upload-page').style.display === 'block') {
+                renderBeamUploadTable();
+            }
+            if (document.getElementById('item-wise-page') && document.getElementById('item-wise-page').style.display === 'block') {
+                populateItemWiseFilters();
+                renderItemWise(true);
+            }
+
+            fetchCloudRecords();
+            fetchStopMachineRecords();
+            fetchBeamUploadRecords();
+        }
+    }
+
+    window.addEventListener('pageshow', refreshAllPagesOnWake);
     window.addEventListener('popstate', enforceGuestEntryLock);
     document.addEventListener('visibilitychange', function() {
-        if (!document.hidden) enforceGuestEntryLock();
+        if (!document.hidden) refreshAllPagesOnWake();
     });
 
     function showItemWisePage() {
@@ -2491,14 +2702,14 @@
     }
 
     function analyzeRecordMachineState(r) {
-        const shifts = { '24h': get24HourShift(r) };
+        const shifts = r.shifts || {};
         let totalRun = 0;
         let totalDown = 0;
         let totalWeft = 0;
         const activeShifts = [];
         const stoppedShifts = [];
 
-        ['24h'].forEach(s => {
+        ['a', 'b', 'c'].forEach(s => {
             const sh = shifts[s] || {};
             const p = Number(sh.prod) || 0;
             const w = Number(sh.weft) || 0;
@@ -2510,9 +2721,9 @@
 
             if (p > 0 || runVal > 0) {
                 totalRun += runVal;
-                activeShifts.push('24 Hours');
+                activeShifts.push(s.toUpperCase());
             } else if (d > 0 || w > 0) {
-                stoppedShifts.push('24 Hours');
+                stoppedShifts.push(s.toUpperCase());
             }
         });
 
@@ -2614,7 +2825,7 @@
             return Number(r.totalProd);
         }
         const sh = (r && r.shifts) || {};
-        return Number(get24HourShift(r).prod) || 0;
+        return ['a', 'b', 'c'].reduce((sum, k) => sum + (Number(sh[k] && sh[k].prod) || 0), 0);
     }
 
     function renderItemWise(preserveOpenBox = false) {
@@ -2782,7 +2993,11 @@
 
         const headers = [
             'Date', 'Loom No.', 'Item Name', 'D/F Number', 'RPM',
-            'Production (24H)', 'Weft Stops (24H)', 'Efficiency (24H)', 'Downtime (24H)', 'Running Time (24H)',
+            'Prod A', 'Prod B', 'Prod C',
+            'Weft Stops A', 'Weft Stops B', 'Weft Stops C',
+            'Eff (%) A', 'Eff (%) B', 'Eff (%) C',
+            'Downtime A', 'Downtime B', 'Downtime C',
+            'Running Time A', 'Running Time B', 'Running Time C',
             'Total Production', 'Total Efficiency', 'Status', 'Remarks'
         ];
 
@@ -2792,7 +3007,11 @@
             `"${(r.itemName || '').replace(/"/g, '""')}"`,
             `"${(r.dfNumber || getBeamInfoForLoom(r.loomNo, r.date).dfNumber || '').replace(/"/g, '""')}"`,
             r.rpm || '',
-            get24HourShift(r).prod, get24HourShift(r).weft, get24HourShift(r).eff, get24HourShift(r).down, get24HourShift(r).run,
+            r.shifts.a.prod, r.shifts.b.prod, r.shifts.c.prod,
+            r.shifts.a.weft, r.shifts.b.weft, r.shifts.c.weft,
+            r.shifts.a.eff, r.shifts.b.eff, r.shifts.c.eff,
+            r.shifts.a.down, r.shifts.b.down, r.shifts.c.down,
+            r.shifts.a.run, r.shifts.b.run, r.shifts.c.run,
             r.totalProd,
             r.totalEff,
             getEfficiencyStatusInfo(r.totalEff).label,
@@ -3026,13 +3245,17 @@
 
     async function fetchStopMachineRecords() {
         try {
-            const res = await fetch(`${FIREBASE_DB_URL}/stop_machine_records.json`);
+            const res = await fetch(`${FIREBASE_DB_URL}/stop_machine_records.json?t=${Date.now()}`, { cache: 'no-store' });
             if (!res.ok) throw new Error('Network error');
             const data = await res.json();
-            const list = data ? Object.values(data) : [];
+            const list = data ? Object.values(data).filter(Boolean) : [];
+            if (list.length === 0 && cachedStopRecords.length > 0) {
+                renderStopMachineTable();
+                return;
+            }
             list.sort((a, b) => String(b.id || '').localeCompare(String(a.id || '')));
             cachedStopRecords = list;
-            localStorage.setItem(STOP_RECORDS_KEY, JSON.stringify(cachedStopRecords));
+            try { localStorage.setItem(STOP_RECORDS_KEY, JSON.stringify(cachedStopRecords)); } catch (e) {}
             renderStopMachineTable();
         } catch (err) {
             renderStopMachineTable();
@@ -3779,16 +4002,24 @@
 
     async function fetchBeamUploadRecords() {
         try {
-            const res = await fetch(`${FIREBASE_DB_URL}/beam_upload_records.json`);
+            const res = await fetch(`${FIREBASE_DB_URL}/beam_upload_records.json?t=${Date.now()}`, { cache: 'no-store' });
             if (!res.ok) throw new Error('Network error');
             const data = await res.json();
-            const list = data ? Object.values(data) : [];
+            const list = data ? Object.values(data).filter(Boolean) : [];
+            if (list.length === 0 && cachedBeamRecords.length > 0) {
+                renderBeamUploadTable();
+                return;
+            }
             list.sort((a, b) => String(b.runDate || b.id || '').localeCompare(String(a.runDate || a.id || '')) || (Number(a.loomNo) || 0) - (Number(b.loomNo) || 0));
             cachedBeamRecords = list;
-            localStorage.setItem(BEAM_UPLOAD_KEY, JSON.stringify(cachedBeamRecords));
+            try { localStorage.setItem(BEAM_UPLOAD_KEY, JSON.stringify(cachedBeamRecords)); } catch (e) {}
             setSyncIndicator(true);
             renderBeamUploadTable();
             renderTable();
+            if (document.getElementById('item-wise-page') && document.getElementById('item-wise-page').style.display === 'block') {
+                populateItemWiseFilters();
+                renderItemWise(true);
+            }
         } catch (err) {
             renderBeamUploadTable();
         }
@@ -3958,6 +4189,28 @@
         return String(val || '').trim().replace(/\s+/g, '').toLowerCase();
     }
 
+    function getEffectiveBeamForMachineAndDate(loomNo, recordDate) {
+        const targetLoom = String(loomNo || '').trim();
+        const beamListAll = (typeof cachedBeamRecords !== 'undefined' && Array.isArray(cachedBeamRecords))
+            ? cachedBeamRecords
+            : [];
+        if (!targetLoom) return null;
+
+        const recIso = parseYearMonth(recordDate || '').iso || String(recordDate || '').trim();
+        if (!recIso) return null;
+
+        const loomBeams = beamListAll
+            .filter(b => String(b.loomNo || '').trim() === targetLoom)
+            .map(b => {
+                const bIso = parseYearMonth(b.runDate || b.date || '').iso || '';
+                return { beam: b, bIso };
+            })
+            .filter(item => item.bIso && item.bIso <= recIso)
+            .sort((a, b) => parseBeamTimestampForSort(b.beam).localeCompare(parseBeamTimestampForSort(a.beam)));
+
+        return loomBeams.length ? loomBeams[0].beam : null;
+    }
+
     function getBeamInfoForLoom(loomNo, recordDate, recordId = '') {
         const targetLoom = String(loomNo || '').trim();
         const beamListAll = (typeof cachedBeamRecords !== 'undefined' && Array.isArray(cachedBeamRecords))
@@ -3979,21 +4232,8 @@
         }
 
         if (!matched && targetLoom) {
-            const loomBeams = beamListAll.filter(b => String(b.loomNo || '').trim() === targetLoom);
-            if (loomBeams.length) {
-                loomBeams.sort((a, b) => parseBeamTimestampForSort(b).localeCompare(parseBeamTimestampForSort(a)));
-                const recIso = parseYearMonth(recordDate || '').iso || String(recordDate || '').trim();
-                if (recIso) {
-                    matched = loomBeams.find(b => {
-                        const bIso = parseYearMonth(b.runDate || b.date || '').iso || String(b.runDate || b.date || '').trim();
-                        return !bIso || bIso <= recIso;
-                    });
-                }
-                if (!matched) {
-                    matched = loomBeams[0];
-                }
-                dfNumber = String(matched.dfNumber || '').trim();
-            }
+            matched = getEffectiveBeamForMachineAndDate(targetLoom, recordDate);
+            dfNumber = matched ? String(matched.dfNumber || '').trim() : '';
         }
 
         if (!matched) {
@@ -4015,24 +4255,11 @@
                 if (normDf) {
                     let rDf = String(r.dfNumber || '').trim();
                     if (!rDf) {
-                        // Resolve D/F from beam upload sheet for this record's loom & date
-                        const rLoom = String(r.loomNo || '').trim();
-                        const rIso = parseYearMonth(r.date || '').iso || String(r.date || '').trim();
-                        const rBeams = beamListAll
-                            .filter(b => String(b.loomNo || '').trim() === rLoom)
-                            .sort((a, b) => parseBeamTimestampForSort(b).localeCompare(parseBeamTimestampForSort(a)));
-                        let rBeam = rIso
-                            ? rBeams.find(b => {
-                                const bIso = parseYearMonth(b.runDate || b.date || '').iso || String(b.runDate || b.date || '').trim();
-                                return !bIso || bIso <= rIso;
-                            })
-                            : null;
-                        if (!rBeam && rBeams.length) rBeam = rBeams[0];
+                        const rBeam = getEffectiveBeamForMachineAndDate(r.loomNo, r.date);
                         rDf = rBeam ? String(rBeam.dfNumber || '').trim() : '';
                     }
                     return normalizeDfNumber(rDf) === normDf;
                 }
-                // Fallback if D/F Number is blank: match by loom and beam run date
                 if (String(r.loomNo || '').trim() !== targetLoom) return false;
                 const rIso = parseYearMonth(r.date || '').iso || String(r.date || '').trim();
                 if (matchedIso && rIso && rIso < matchedIso) return false;
@@ -4067,27 +4294,20 @@
 
     // Beam Upload-এর নির্দিষ্ট D/F Number অনুযায়ী Production Sheet-এর মোট Production।
     function getBeamUploadTotalProduction(beam) {
-        const beamDate = parseYearMonth(beam.runDate || beam.date || '').iso || String(beam.runDate || beam.date || '').trim();
+        const beamDate = parseYearMonth(beam.runDate || beam.date || '').iso || '';
         const df = normalizeDfNumber(beam.dfNumber || '');
         const loom = String(beam.loomNo || '').trim();
         let productionTotal = 0;
 
         cachedRecords.forEach(r => {
-            const rDate = parseYearMonth(r.date || '').iso || String(r.date || '').trim();
+            const rDate = parseYearMonth(r.date || '').iso || '';
             if (beamDate && rDate && rDate < beamDate) return;
 
             let sameBeam = false;
             if (df) {
                 let rDf = String(r.dfNumber || '').trim();
                 if (!rDf) {
-                    const rLoom = String(r.loomNo || '').trim();
-                    const candidates = cachedBeamRecords
-                        .filter(b => String(b.loomNo || '').trim() === rLoom)
-                        .sort((a, b) => parseBeamTimestampForSort(b).localeCompare(parseBeamTimestampForSort(a)));
-                    const rBeam = candidates.find(b => {
-                        const bDate = parseYearMonth(b.runDate || b.date || '').iso || String(b.runDate || b.date || '').trim();
-                        return !rDate || !bDate || bDate <= rDate;
-                    }) || candidates[0];
+                    const rBeam = getEffectiveBeamForMachineAndDate(r.loomNo, r.date);
                     rDf = rBeam ? String(rBeam.dfNumber || '').trim() : '';
                 }
                 sameBeam = normalizeDfNumber(rDf) === df;
@@ -4300,11 +4520,11 @@
 
 
         const filterLoom = document.getElementById('bu-filter-loom')?.value || '';
-        const filterDf = (document.getElementById('bu-filter-df')?.value || '').trim().toLowerCase();
+        const filterStatus = document.getElementById('bu-filter-status')?.value || '';
 
         const filtered = cachedBeamRecords.filter(r => {
             if (filterLoom && String(r.loomNo || '').trim() !== filterLoom) return false;
-            if (filterDf && !String(r.dfNumber || '').toLowerCase().includes(filterDf)) return false;
+            if (filterStatus && String(r.newOrCutting || 'New') !== filterStatus) return false;
             return true;
         });
 
