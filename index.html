@@ -1426,17 +1426,7 @@
 <div id="beam-upload-page" class="sheet-container" style="display:none; margin-top:18px;">
     <div class="sheet-top-bar">
         <div class="sheet-title">BEAM UPLOAD DETAILS</div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;">
-            <div class="form-group" style="min-width:130px;">
-                <label for="bu-filter-loom">M/C</label>
-                <select id="bu-filter-loom" onchange="renderBeamUploadTable()">
-                    <option value="">All M/C</option>
-                </select>
-            </div>
-            <div class="form-group" style="min-width:160px;">
-                <label for="bu-filter-df">DF Number</label>
-                <input type="text" id="bu-filter-df" placeholder="Search DF Number" oninput="renderBeamUploadTable()">
-            </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
             <button type="button" class="btn btn-print" onclick="hideBeamUploadPage()">Back</button>
         </div>
     </div>
@@ -1445,43 +1435,43 @@
         <table class="beam-table">
             <thead>
                 <tr>
-                    <th rowspan="2">M/C</th>
-                    <th rowspan="2">D/F Number</th>
-                    <th rowspan="2">Out Item Name</th>
-                    <th rowspan="2">In Item Name</th>
-                    <th rowspan="2">Warp Lot</th>
-                    <th rowspan="2">Weft Lot</th>
+                    <th rowspan="2"><span class="sm-col-wrap">M/C <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-loom" onclick="toggleBeamColumnFilter('loom',event)">▾</button></span></th>
+                    <th rowspan="2"><span class="sm-col-wrap">D/F Number <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-df" onclick="toggleBeamColumnFilter('df',event)">▾</button></span></th>
+                    <th rowspan="2"><span class="sm-col-wrap">Out Item Name <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-outItem" onclick="toggleBeamColumnFilter('outItem',event)">▾</button></span></th>
+                    <th rowspan="2"><span class="sm-col-wrap">In Item Name <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-inItem" onclick="toggleBeamColumnFilter('inItem',event)">▾</button></span></th>
+                    <th rowspan="2"><span class="sm-col-wrap">Warp Lot <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-warpLot" onclick="toggleBeamColumnFilter('warpLot',event)">▾</button></span></th>
+                    <th rowspan="2"><span class="sm-col-wrap">Weft Lot <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-weftLot" onclick="toggleBeamColumnFilter('weftLot',event)">▾</button></span></th>
                     <th colspan="2">Warp Density</th>
                     <th colspan="2">Weft Density</th>
                     <th colspan="2">Width</th>
-                    <th rowspan="2">Total Density</th>
-                    <th rowspan="2">RPM</th>
-                    <th rowspan="2">Length</th>
-                    <th rowspan="2">Total Production</th>
-                    <th rowspan="2">Balance Length</th>
-                    <th rowspan="2">Low Balance</th>
+                    <th rowspan="2"><span class="sm-col-wrap">Total Density <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-totalDensity" onclick="toggleBeamColumnFilter('totalDensity',event)">▾</button></span></th>
+                    <th rowspan="2"><span class="sm-col-wrap">RPM <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-rpm" onclick="toggleBeamColumnFilter('rpm',event)">▾</button></span></th>
+                    <th rowspan="2"><span class="sm-col-wrap">Length <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-length" onclick="toggleBeamColumnFilter('length',event)">▾</button></span></th>
+                    <th rowspan="2"><span class="sm-col-wrap">Total Production <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-totalProduction" onclick="toggleBeamColumnFilter('totalProduction',event)">▾</button></span></th>
+                    <th rowspan="2"><span class="sm-col-wrap">Balance Length <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-balance" onclick="toggleBeamColumnFilter('balance',event)">▾</button></span></th>
+                    <th rowspan="2"><span class="sm-col-wrap">Low Balance <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-lowBalance" onclick="toggleBeamColumnFilter('lowBalance',event)">▾</button></span></th>
                     <th colspan="3">Runing</th>
                     <th colspan="3">Finish / Cutting</th>
-                    <th rowspan="2">New / Cutting</th>
-                    <th rowspan="2">Upload Operator</th>
-                    <th rowspan="2">Check QC</th>
-                    <th rowspan="2">Shift Incharge</th>
-                    <th rowspan="2">Remarks</th>
+                    <th rowspan="2"><span class="sm-col-wrap">New / Cutting <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-newCutting" onclick="toggleBeamColumnFilter('newCutting',event)">▾</button></span></th>
+                    <th rowspan="2"><span class="sm-col-wrap">Upload Operator <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-uploadOperator" onclick="toggleBeamColumnFilter('uploadOperator',event)">▾</button></span></th>
+                    <th rowspan="2"><span class="sm-col-wrap">Check QC <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-checkQc" onclick="toggleBeamColumnFilter('checkQc',event)">▾</button></span></th>
+                    <th rowspan="2"><span class="sm-col-wrap">Shift Incharge <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-shiftIncharge" onclick="toggleBeamColumnFilter('shiftIncharge',event)">▾</button></span></th>
+                    <th rowspan="2"><span class="sm-col-wrap">Remarks <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-remarks" onclick="toggleBeamColumnFilter('remarks',event)">▾</button></span></th>
                     <th rowspan="2" id="bu-action-th">Action</th>
                 </tr>
                 <tr>
-                    <th class="sub-th">Weaving</th>
-                    <th class="sub-th">Inspection</th>
-                    <th class="sub-th">Weaving</th>
-                    <th class="sub-th">Inspection</th>
-                    <th class="sub-th">Weaving</th>
-                    <th class="sub-th">Inspection</th>
-                    <th class="sub-th">Date</th>
-                    <th class="sub-th">Time</th>
-                    <th class="sub-th">Shift</th>
-                    <th class="sub-th">Date</th>
-                    <th class="sub-th">Time</th>
-                    <th class="sub-th">Shift</th>
+                    <th class="sub-th"><span class="sm-col-wrap">Weaving <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-warpWeaving" onclick="toggleBeamColumnFilter('warpWeaving',event)">▾</button></span></th>
+                    <th class="sub-th"><span class="sm-col-wrap">Inspection <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-warpInspection" onclick="toggleBeamColumnFilter('warpInspection',event)">▾</button></span></th>
+                    <th class="sub-th"><span class="sm-col-wrap">Weaving <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-weftWeaving" onclick="toggleBeamColumnFilter('weftWeaving',event)">▾</button></span></th>
+                    <th class="sub-th"><span class="sm-col-wrap">Inspection <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-weftInspection" onclick="toggleBeamColumnFilter('weftInspection',event)">▾</button></span></th>
+                    <th class="sub-th"><span class="sm-col-wrap">Weaving <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-widthWeaving" onclick="toggleBeamColumnFilter('widthWeaving',event)">▾</button></span></th>
+                    <th class="sub-th"><span class="sm-col-wrap">Inspection <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-widthInspection" onclick="toggleBeamColumnFilter('widthInspection',event)">▾</button></span></th>
+                    <th class="sub-th"><span class="sm-col-wrap">Date <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-runDate" onclick="toggleBeamColumnFilter('runDate',event)">▾</button></span></th>
+                    <th class="sub-th"><span class="sm-col-wrap">Time <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-runTime" onclick="toggleBeamColumnFilter('runTime',event)">▾</button></span></th>
+                    <th class="sub-th"><span class="sm-col-wrap">Shift <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-runShift" onclick="toggleBeamColumnFilter('runShift',event)">▾</button></span></th>
+                    <th class="sub-th"><span class="sm-col-wrap">Date <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-finDate" onclick="toggleBeamColumnFilter('finDate',event)">▾</button></span></th>
+                    <th class="sub-th"><span class="sm-col-wrap">Time <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-finTime" onclick="toggleBeamColumnFilter('finTime',event)">▾</button></span></th>
+                    <th class="sub-th"><span class="sm-col-wrap">Shift <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-finShift" onclick="toggleBeamColumnFilter('finShift',event)">▾</button></span></th>
                 </tr>
             </thead>
             <tbody id="beam-upload-list-body"></tbody>
@@ -1516,6 +1506,9 @@
     let currentRole = null; // 'guest', 'entry', 'admin'
     let showAllDates = false;
     let cachedRecords = [];
+    const pendingProductionWrites = new Set();
+    const productionLocalWriteAt = new Map();
+    let productionFetchVersion = 0;
     let syncTimer = null;
     let editingOriginalRecord = null;
     const adminEditedFields = new Set();
@@ -2140,13 +2133,11 @@
 
         if (prodVal === 0 && weftVal === 0 && downNum === 0) {
             badge.textContent = 'Eff: 0.0%';
-        } else if (downInput !== '') {
+        } else {
             const downVal = Math.max(0, Math.min(SHIFT_MINUTES, downNum));
             const runVal = SHIFT_MINUTES - downVal;
             const eff = (runVal / SHIFT_MINUTES) * 100;
             badge.textContent = 'Eff: ' + eff.toFixed(1) + '%';
-        } else {
-            badge.textContent = 'Eff: 0.0%';
         }
     }
 
@@ -2203,12 +2194,29 @@
     }
 
     async function fetchCloudRecords() {
+        const requestVersion = ++productionFetchVersion;
+        const fetchStartedAt = Date.now();
         try {
             const res = await fetchFreshFirebase('production_records.json');
             if (!res.ok) throw new Error('Network error');
             const data = await res.json();
+            if (requestVersion !== productionFetchVersion) return;
+            const previousRecordsSnapshot = JSON.stringify(cachedRecords || []);
             const list = data ? Object.values(data) : [];
+            const protectIds = new Set(pendingProductionWrites);
+            for (const [id, writeAt] of productionLocalWriteAt) {
+                if (writeAt > fetchStartedAt) protectIds.add(id);
+                else if (!pendingProductionWrites.has(id)) productionLocalWriteAt.delete(id);
+            }
+            for (const pendingId of protectIds) {
+                const localPending = cachedRecords.find(r => String(r.id) === pendingId);
+                if (localPending) {
+                    const i = list.findIndex(r => String(r.id) === pendingId);
+                    if (i >= 0) list[i] = localPending; else list.push(localPending);
+                }
+            }
             list.sort((a, b) => a.loomNo - b.loomNo);
+            const recordsChanged = previousRecordsSnapshot !== JSON.stringify(list);
             cachedRecords = list;
             localStorage.setItem(LOCAL_BACKUP_KEY, JSON.stringify(cachedRecords));
             setSyncIndicator(true);
@@ -2219,7 +2227,7 @@
             const loomField = document.getElementById('loom-no');
             const rpmField = document.getElementById('rpm');
             const formWrapper = document.getElementById('entry-form-wrapper');
-            if (loomField && rpmField && formWrapper &&
+            if (recordsChanged && loomField && rpmField && formWrapper &&
                 formWrapper.style.display !== 'none' && loomField.value &&
                 document.activeElement !== rpmField &&
                 !(currentRole === 'admin' && adminEditedFields.has('rpm'))) {
@@ -2234,10 +2242,14 @@
                 rpmField.value = cloudRpm == null ? '' : cloudRpm;
             }
 
-            renderTable();
-            if (document.getElementById('item-wise-page').style.display === 'block') {
-                populateItemWiseFilters();
-                renderItemWise(true);
+            // Keep the current DOM untouched when Firebase returned the same data.
+            // This prevents visible flicker and preserves open filter menus/selections.
+            if (recordsChanged) {
+                renderTable();
+                if (document.getElementById('item-wise-page').style.display === 'block') {
+                    populateItemWiseFilters();
+                    renderItemWise(true);
+                }
             }
         } catch (err) {
             setSyncIndicator(false);
@@ -2295,7 +2307,7 @@
         const prodNum = prodSource === '' || prodSource == null ? 0 : Number(prodSource), weftNum = weftSource === '' || weftSource == null ? 0 : Number(weftSource), rawDownNum = downSource === '' || downSource == null ? 0 : Number(downSource);
         if (!(oldShift && !prodChanged && !weftChanged && !downChanged)) {
             if (prodNum === 0 && weftNum === 0 && rawDownNum === 0) { down = downSource === '' || downSource == null ? '' : 0; run = 0; eff = '0.0'; }
-            else if (downSource !== '' && downSource != null) { down = Math.max(0, Math.min(SHIFT_MINUTES, rawDownNum)); run = SHIFT_MINUTES - down; eff = ((run / SHIFT_MINUTES) * 100).toFixed(1); }
+            else { down = Math.max(0, Math.min(SHIFT_MINUTES, rawDownNum)); run = SHIFT_MINUTES - down; eff = ((run / SHIFT_MINUTES) * 100).toFixed(1); }
         }
         const totalProd = prod !== '' && !isNaN(prod) ? prod : 0;
         const shifts = { '24h': { prod, weft, down, run, eff } };
@@ -2314,6 +2326,8 @@
             remarks
         };
 
+        pendingProductionWrites.add(String(record.id));
+        productionLocalWriteAt.set(String(record.id), Date.now());
         const idx = cachedRecords.findIndex(r => r.id === record.id);
         if (idx > -1) {
             cachedRecords[idx] = record;
@@ -2343,6 +2357,7 @@
                 body: JSON.stringify(record)
             });
             if (!res.ok) throw new Error('Save failed');
+            pendingProductionWrites.delete(String(record.id));
             setSyncIndicator(true);
         } catch (err) {
             setSyncIndicator(false);
@@ -2484,51 +2499,58 @@
     }
 
     function renderTable() {
-        const tbody = document.getElementById('sheet-body');
-        tbody.innerHTML = '';
-        const records = getFilteredSheetRecords();
+        const targetTbody = document.getElementById('sheet-body');
+        if (!targetTbody) return;
 
+        // Build the complete next table off-screen. Never clear the visible tbody
+        // first: that empty interval caused the brief disappearance during sync.
+        const tbody = document.createElement('tbody');
+        const records = getFilteredSheetRecords();
         const colSpan = currentRole === 'admin' ? 12 : 11;
 
         if (records.length === 0) {
             const tr = document.createElement('tr');
             tr.innerHTML = `<td colspan="${colSpan}" style="padding: 18px; color: #64748b; font-weight: 600;">No records found for this selection.</td>`;
             tbody.appendChild(tr);
-            return;
+        } else {
+            records.forEach(r => {
+                const tr = document.createElement('tr');
+                const loomLabel = showAllDates ? `${r.loomNo} <br><small style="color:#64748b;">(${formatDateDMY(r.date)})</small>` : r.loomNo;
+                const sh24 = get24HourShift(r);
+                const eff24Text = sh24.eff !== '' && sh24.eff != null ? sh24.eff + '%' : '-';
+                const statusInfo = getEfficiencyStatusInfo(sh24.eff !== '' && sh24.eff != null ? sh24.eff : '');
+                const eff24CellClass = statusInfo.cls ? statusInfo.cls : '';
+                const statusCellClass = statusInfo.cls ? `${statusInfo.cls} status-badge-cell` : 'status-badge-cell';
+
+                const beamInfo = getBeamInfoForLoom(r.loomNo, r.date, r.id);
+                const dfNumberDisplay = r.dfNumber || beamInfo.dfNumber || '-';
+
+                const actionCell = currentRole === 'admin'
+                    ? `<td class="no-print"><div class="action-btns"><button class="edit-btn" onclick="editRecord('${r.id}')">Edit</button><button class="del-btn" onclick="deleteRecord('${r.id}')">Del</button></div></td>`
+                    : '';
+
+                tr.innerHTML = `
+                    <td style="font-weight:700;">${loomLabel}</td>
+                    <td>${escapeHtml(r.itemName || '-')}</td>
+                    <td style="font-weight:700;">${escapeHtml(dfNumberDisplay)}</td>
+                    <td>${escapeHtml(r.rpm || '-')}</td>
+                    <td>${sh24.prod !== '' ? sh24.prod : '-'}</td>
+                    <td>${sh24.weft !== '' ? sh24.weft : '-'}</td>
+                    <td>${sh24.down !== '' ? sh24.down : '-'}</td>
+                    <td>${sh24.run !== '' ? sh24.run : '-'}</td>
+                    <td class="${eff24CellClass}">${eff24Text}</td>
+                    <td class="${statusCellClass}">${statusInfo.label}</td>
+                    <td>${escapeHtml(r.remarks || '-')}</td>
+                    ${actionCell}
+                `;
+                tbody.appendChild(tr);
+            });
         }
 
-        records.forEach(r => {
-            const tr = document.createElement('tr');
-            const loomLabel = showAllDates ? `${r.loomNo} <br><small style="color:#64748b;">(${formatDateDMY(r.date)})</small>` : r.loomNo;
-            const sh24 = get24HourShift(r);
-            const eff24Text = sh24.eff !== '' && sh24.eff != null ? sh24.eff + '%' : '-';
-            const statusInfo = getEfficiencyStatusInfo(sh24.eff !== '' && sh24.eff != null ? sh24.eff : '');
-            const eff24CellClass = statusInfo.cls ? statusInfo.cls : '';
-            const statusCellClass = statusInfo.cls ? `${statusInfo.cls} status-badge-cell` : 'status-badge-cell';
-
-            const beamInfo = getBeamInfoForLoom(r.loomNo, r.date, r.id);
-            const dfNumberDisplay = r.dfNumber || beamInfo.dfNumber || '-';
-
-            const actionCell = currentRole === 'admin'
-                ? `<td class="no-print"><div class="action-btns"><button class="edit-btn" onclick="editRecord('${r.id}')">Edit</button><button class="del-btn" onclick="deleteRecord('${r.id}')">Del</button></div></td>`
-                : '';
-
-            tr.innerHTML = `
-                <td style="font-weight:700;">${loomLabel}</td>
-                <td>${escapeHtml(r.itemName || '-')}</td>
-                <td style="font-weight:700;">${escapeHtml(dfNumberDisplay)}</td>
-                <td>${escapeHtml(r.rpm || '-')}</td>
-                <td>${sh24.prod !== '' ? sh24.prod : '-'}</td>
-                <td>${sh24.weft !== '' ? sh24.weft : '-'}</td>
-                <td>${sh24.down !== '' ? sh24.down : '-'}</td>
-                <td>${sh24.run !== '' ? sh24.run : '-'}</td>
-                <td class="${eff24CellClass}">${eff24Text}</td>
-                <td class="${statusCellClass}">${statusInfo.label}</td>
-                <td>${escapeHtml(r.remarks || '-')}</td>
-                ${actionCell}
-            `;
-            tbody.appendChild(tr);
-        });
+        // Skip DOM replacement if the rendered rows are identical.
+        if (targetTbody.innerHTML !== tbody.innerHTML) {
+            targetTbody.replaceChildren(...Array.from(tbody.childNodes));
+        }
     }
 
     window.addEventListener('pageshow', enforceGuestEntryLock);
@@ -2597,7 +2619,9 @@
             const p = Number(sh.prod) || 0;
             const w = Number(sh.weft) || 0;
             const d = Number(sh.down) || 0;
-            const runVal = sh.run !== '' && sh.run != null ? Number(sh.run) : Math.max(0, SHIFT_MINUTES - d);
+            const hasStoredRun = sh.run !== '' && sh.run != null && Number.isFinite(Number(sh.run));
+            const hasStoredDown = sh.down !== '' && sh.down != null && Number.isFinite(Number(sh.down));
+            const runVal = hasStoredRun ? Number(sh.run) : (hasStoredDown ? Math.max(0, SHIFT_MINUTES - d) : (p > 0 || w > 0 ? SHIFT_MINUTES : 0));
 
             totalWeft += w;
             totalDown += d;
@@ -2622,8 +2646,9 @@
         if (totalWeft > 0) parts.push(`Weft Stops: ${totalWeft}`);
         if (remarkText) parts.push(`Remarks: ${remarkText}`);
         return {
-            status: 'running',
-            reason: parts.join(' | ') || 'Production entry recorded'
+            isRunning,
+            status: isRunning ? 'running' : 'stopped',
+            reason: parts.join(' | ') || (isRunning ? 'Machine running' : 'No production / running time recorded')
         };
     }
 
@@ -2753,8 +2778,13 @@
             g.production += getRecordProductionValue(r);
 
             if (!stoppedLoomNumbers.has(loomStr)) {
-                g.runningMachines.add(loomStr);
-                g.runningDetails.push({ loomNo: loomStr, date: r.date || '', reason: state.reason });
+                if (state.isRunning) {
+                    g.runningMachines.add(loomStr);
+                    g.runningDetails.push({ loomNo: loomStr, date: r.date || '', reason: state.reason });
+                } else {
+                    g.stopMachines.add(loomStr);
+                    g.stopDetails.push({ loomNo: loomStr, date: r.date || '', reason: state.reason });
+                }
             }
         });
 
@@ -2889,7 +2919,7 @@
             get24HourShift(r).prod, get24HourShift(r).weft, get24HourShift(r).eff, get24HourShift(r).down, get24HourShift(r).run,
             r.totalProd,
             r.totalEff,
-            getEfficiencyStatusInfo(r.totalEff).label,
+            getEfficiencyStatusInfo(get24HourShift(r).eff).label,
             `"${(r.remarks || '').replace(/"/g, '""')}"`
         ]);
 
@@ -3734,10 +3764,12 @@
         const fDens = parseFloat(document.getElementById('bu-weft-dens-weaving')?.value);
         const tdField = document.getElementById('bu-total-density');
         if (!tdField) return;
-        if (Number.isFinite(wDens) || Number.isFinite(fDens)) {
-            const sum = (Number.isFinite(wDens) ? wDens : 0) + (Number.isFinite(fDens) ? fDens : 0);
-            tdField.value = sum > 0 ? String(sum) : '';
+        if (!Number.isFinite(wDens) && !Number.isFinite(fDens)) {
+            tdField.value = '';
+            return;
         }
+        const sum = (Number.isFinite(wDens) ? wDens : 0) + (Number.isFinite(fDens) ? fDens : 0);
+        tdField.value = sum > 0 ? String(sum) : '';
     }
 
     function clearInlineBeamCells() {
@@ -3868,15 +3900,20 @@
             const res = await fetchFreshFirebase('beam_upload_records.json');
             if (!res.ok) throw new Error('Network error');
             const data = await res.json();
+            const previousBeamSnapshot = JSON.stringify(cachedBeamRecords || []);
             const list = data ? Object.values(data) : [];
             list.sort((a, b) => String(b.runDate || b.id || '').localeCompare(String(a.runDate || a.id || '')) || (Number(a.loomNo) || 0) - (Number(b.loomNo) || 0));
+            const beamRecordsChanged = previousBeamSnapshot !== JSON.stringify(list);
             cachedBeamRecords = list;
             localStorage.setItem(BEAM_UPLOAD_KEY, JSON.stringify(cachedBeamRecords));
             setSyncIndicator(true);
-            renderBeamUploadTable();
-            renderTable();
+            if (beamRecordsChanged) {
+                renderBeamUploadTable();
+                // The production sheet may display a D/F number sourced from Beam Upload.
+                renderTable();
+            }
         } catch (err) {
-            renderBeamUploadTable();
+            setSyncIndicator(false);
         }
     }
 
@@ -4004,15 +4041,6 @@
         }
     }
 
-    function populateBeamLoomFilter() {
-        const sel = document.getElementById('bu-filter-loom');
-        if (!sel) return;
-        const prev = sel.value;
-        const looms = [...new Set(cachedBeamRecords.map(r => String(r.loomNo || '').trim()).filter(Boolean))]
-            .sort((a, b) => (parseInt(a, 10) || 0) - (parseInt(b, 10) || 0));
-        sel.innerHTML = '<option value="">All M/C</option>' + looms.map(l => `<option value="${escapeHtml(l)}">M/C ${escapeHtml(l)}</option>`).join('');
-        if (looms.includes(prev)) sel.value = prev;
-    }
 
     function parseBeamTimestampForSort(beam) {
         const isoDate = parseYearMonth(beam.runDate || beam.date || '').iso || String(beam.runDate || beam.date || '').trim();
@@ -4056,7 +4084,7 @@
         let matched = null;
         if (dfNumber) {
             const normTargetDf = normalizeDfNumber(dfNumber);
-            const dfBeams = beamListAll.filter(b => normalizeDfNumber(b.dfNumber) === normTargetDf);
+            const dfBeams = beamListAll.filter(b => String(b.loomNo || '').trim() === targetLoom && normalizeDfNumber(b.dfNumber) === normTargetDf);
             if (dfBeams.length) {
                 dfBeams.sort((a, b) => parseBeamTimestampForSort(b).localeCompare(parseBeamTimestampForSort(a)));
                 matched = dfBeams[0];
@@ -4116,7 +4144,7 @@
                         if (!rBeam && rBeams.length) rBeam = rBeams[0];
                         rDf = rBeam ? String(rBeam.dfNumber || '').trim() : '';
                     }
-                    return normalizeDfNumber(rDf) === normDf;
+                    return String(r.loomNo || '').trim() === targetLoom && normalizeDfNumber(rDf) === normDf;
                 }
                 // Fallback if D/F Number is blank: match by loom and beam run date
                 if (String(r.loomNo || '').trim() !== targetLoom) return false;
@@ -4137,7 +4165,7 @@
 
         for (const r of matchingRecords) {
             const prod = getRecordProductionValue(r);
-            runningBalance = Math.max(0, runningBalance - prod);
+            runningBalance -= prod;
             const rIso = parseYearMonth(r.date || '').iso || String(r.date || '').trim();
             if (recordId && String(r.id || '') === String(recordId)) {
                 matchedBalance = runningBalance;
@@ -4176,7 +4204,7 @@
                     }) || candidates[0];
                     rDf = rBeam ? String(rBeam.dfNumber || '').trim() : '';
                 }
-                sameBeam = normalizeDfNumber(rDf) === df;
+                sameBeam = String(r.loomNo || '').trim() === loom && normalizeDfNumber(rDf) === df;
             } else {
                 sameBeam = String(r.loomNo || '').trim() === loom;
             }
@@ -4190,7 +4218,7 @@
     function getBeamUploadBalance(beam) {
         const length = parseNumericLength(beam && beam.length);
         if (!Number.isFinite(length)) return null;
-        return Math.max(0, length - getBeamUploadTotalProduction(beam));
+        return length - getBeamUploadTotalProduction(beam);
     }
 
     // একই মেশিনে পরবর্তীতে অন্য D/F এন্ট্রি হলে আগের Beam-টি Finished হিসেবে দেখাবে।
@@ -4267,9 +4295,9 @@
                 <td><input type="text" inputmode="text" id="bu-in-item" class="bu-excel-cell wide" value=""></td>
                 <td><input type="text" inputmode="text" id="bu-warp-lot" class="bu-excel-cell narrow" value=""></td>
                 <td><input type="text" inputmode="text" id="bu-weft-lot" class="bu-excel-cell narrow" value=""></td>
-                <td><input type="text" inputmode="decimal" id="bu-warp-dens-weaving" class="bu-excel-cell narrow" value=""></td>
+                <td><input type="text" inputmode="decimal" id="bu-warp-dens-weaving" class="bu-excel-cell narrow" value="" oninput="calcBeamTotalDensity()" onchange="calcBeamTotalDensity()"></td>
                 <td><input type="text" inputmode="decimal" id="bu-warp-dens-inspection" class="bu-excel-cell narrow" value=""></td>
-                <td><input type="text" inputmode="decimal" id="bu-weft-dens-weaving" class="bu-excel-cell narrow" value=""></td>
+                <td><input type="text" inputmode="decimal" id="bu-weft-dens-weaving" class="bu-excel-cell narrow" value="" oninput="calcBeamTotalDensity()" onchange="calcBeamTotalDensity()"></td>
                 <td><input type="text" inputmode="decimal" id="bu-weft-dens-inspection" class="bu-excel-cell narrow" value=""></td>
                 <td><input type="text" inputmode="decimal" id="bu-width-weaving" class="bu-excel-cell narrow" value=""></td>
                 <td><input type="text" inputmode="decimal" id="bu-width-inspection" class="bu-excel-cell narrow" value=""></td>
@@ -4374,99 +4402,190 @@
         }
     }
 
+    const beamColumnFilters = {
+        loom:null, df:null, outItem:null, inItem:null, warpLot:null, weftLot:null,
+        warpWeaving:null, warpInspection:null, weftWeaving:null, weftInspection:null,
+        widthWeaving:null, widthInspection:null, totalDensity:null, rpm:null, length:null,
+        totalProduction:null, balance:null, lowBalance:null, runDate:null, runTime:null,
+        runShift:null, finDate:null, finTime:null, finShift:null, newCutting:null,
+        uploadOperator:null, checkQc:null, shiftIncharge:null, remarks:null
+    };
+    let activeBeamFilterCol = null;
+
+    function isBeamUploadCompleted(beam) {
+        const bal = getBeamUploadBalance(beam);
+        return !!(isBeamReplacedByNewDf(beam) || (bal != null && bal < 200) || (beam.finDate && beam.finTime && beam.finShift));
+    }
+
+    function getBeamColumnValue(r, key) {
+        const raw = {
+            loom:r.loomNo, df:r.dfNumber, outItem:r.outItemName, inItem:r.inItemName,
+            warpLot:r.warpLot, weftLot:r.weftLot, warpWeaving:r.warpDensityWeaving,
+            warpInspection:r.warpDensityInspection, weftWeaving:r.weftDensityWeaving,
+            weftInspection:r.weftDensityInspection, widthWeaving:r.widthWeaving,
+            widthInspection:r.widthInspection, totalDensity:r.totalDensity, rpm:r.rpm,
+            length:r.length, runTime:r.runTime, runShift:r.runShift,
+            finTime:r.finTime, finShift:r.finShift, newCutting:r.newOrCutting,
+            uploadOperator:r.uploadOperator, checkQc:r.checkQc, shiftIncharge:r.shiftIncharge,
+            remarks:r.remarks
+        };
+        if (key === 'newCutting') return r.newOrCutting === 'Cutting' ? 'Cutting' : 'New';
+        if (key === 'length') { const n=Number(r.length); return Number.isFinite(n) && n>0 ? String(n) : '-'; }
+        if (key === 'totalProduction') return getBeamUploadTotalProduction(r).toFixed(2);
+        if (key === 'balance') { const v=getBeamUploadBalance(r); return v == null ? '-' : v.toFixed(2); }
+        if (key === 'lowBalance') return isBeamUploadCompleted(r) ? 'Beam Finish' : '-';
+        if (key === 'runDate') return r.runDate ? formatDateDMY(r.runDate) : '-';
+        if (key === 'finDate') return r.finDate ? formatDateDMY(r.finDate) : '-';
+        const v = raw[key];
+        return v !== '' && v != null ? String(v).trim() : '-';
+    }
+
+    function updateBeamFilterButtonStates() {
+        Object.keys(beamColumnFilters).forEach(key => {
+            const btn=document.getElementById('bu-fbtn-'+key);
+            if (btn) btn.classList.toggle('active', Array.isArray(beamColumnFilters[key]));
+        });
+    }
+
+    function closeBeamColumnFilterDropdown() {
+        document.getElementById('bu-excel-dropdown')?.remove();
+        activeBeamFilterCol=null;
+    }
+
+    function getBeamRecordsFilteredByOtherColumns(excludeCol) {
+        return cachedBeamRecords.filter(r => {
+            for (const [key, selected] of Object.entries(beamColumnFilters)) {
+                if (key === excludeCol || !Array.isArray(selected)) continue;
+                if (!selected.includes(getBeamColumnValue(r,key))) return false;
+            }
+            return true;
+        });
+    }
+
+    function toggleBeamColumnFilter(colKey,event) {
+        if (event) event.stopPropagation();
+        if (activeBeamFilterCol === colKey) { closeBeamColumnFilterDropdown(); return; }
+        closeBeamColumnFilterDropdown();
+        const btn=document.getElementById('bu-fbtn-'+colKey);
+        if (!btn) return;
+        activeBeamFilterCol=colKey;
+        const candidates=getBeamRecordsFilteredByOtherColumns(colKey);
+        const uniqueVals=[...new Set(candidates.map(r=>getBeamColumnValue(r,colKey)))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'}));
+        const current=beamColumnFilters[colKey];
+        const checked=new Set(Array.isArray(current)?current:uniqueVals);
+        const dropdown=document.createElement('div');
+        dropdown.id='bu-excel-dropdown'; dropdown.className='sm-excel-dropdown';
+        dropdown.onclick=e=>e.stopPropagation();
+        dropdown.innerHTML=`
+            <input type="text" class="sm-excel-search" id="bu-excel-search-input" placeholder="Search..." oninput="filterBeamDropdownOptions()">
+            <div class="sm-excel-actions"><button type="button" class="sm-excel-link-btn" onclick="setBeamDropdownAll(true)">Select All</button><button type="button" class="sm-excel-link-btn" onclick="setBeamDropdownAll(false)">Clear All</button></div>
+            <div class="sm-excel-options" id="bu-excel-options-list">${uniqueVals.length?uniqueVals.map(v=>`<label class="sm-excel-option" data-val="${escapeHtml(v.toLowerCase())}"><input type="checkbox" class="bu-excel-chk" value="${escapeHtml(v)}" ${checked.has(v)?'checked':''}><span>${escapeHtml(v)}</span></label>`).join(''):'<div style="color:#64748b;padding:4px;">No values</div>'}</div>
+            <div class="sm-excel-footer"><button type="button" class="sm-excel-clear" onclick="clearBeamColumnFilter('${colKey}')">Reset</button><button type="button" class="sm-excel-apply" onclick="applyBeamColumnFilter('${colKey}')">OK</button></div>`;
+        document.body.appendChild(dropdown);
+        const rect=btn.getBoundingClientRect(), w=dropdown.offsetWidth||220;
+        let left=rect.left; if(left+w>window.innerWidth-10) left=Math.max(10,window.innerWidth-w-10);
+        let top=rect.bottom+4; if(top+260>window.innerHeight) top=Math.max(10,rect.top-260);
+        dropdown.style.left=left+'px'; dropdown.style.top=top+'px';
+    }
+
+    function filterBeamDropdownOptions() {
+        const q=(document.getElementById('bu-excel-search-input')?.value||'').trim().toLowerCase();
+        document.querySelectorAll('#bu-excel-options-list .sm-excel-option').forEach(item=>{
+            item.style.display=(!q||(item.getAttribute('data-val')||'').includes(q))?'flex':'none';
+        });
+    }
+    function setBeamDropdownAll(checked) {
+        document.querySelectorAll('#bu-excel-options-list .bu-excel-chk').forEach(chk=>{
+            if(chk.closest('.sm-excel-option')?.style.display!=='none') chk.checked=checked;
+        });
+    }
+    function applyBeamColumnFilter(colKey) {
+        const boxes=[...document.querySelectorAll('#bu-excel-options-list .bu-excel-chk')];
+        const chosen=boxes.filter(x=>x.checked).map(x=>x.value);
+        const all=[...new Set(getBeamRecordsFilteredByOtherColumns(colKey).map(r=>getBeamColumnValue(r,colKey)))];
+        beamColumnFilters[colKey]=(chosen.length===all.length)?null:chosen;
+        closeBeamColumnFilterDropdown(); renderBeamUploadTable();
+    }
+    function clearBeamColumnFilter(colKey) {
+        beamColumnFilters[colKey]=null; closeBeamColumnFilterDropdown(); renderBeamUploadTable();
+    }
+    function clearAllBeamColumnFilters() {
+        Object.keys(beamColumnFilters).forEach(k=>beamColumnFilters[k]=null);
+        closeBeamColumnFilterDropdown(); renderBeamUploadTable();
+    }
+    document.addEventListener('click',function(e){
+        if(!e.target.closest || (!e.target.closest('#bu-excel-dropdown') && !e.target.closest('.bu-filter-btn'))) closeBeamColumnFilterDropdown();
+    });
+
     function renderBeamUploadTable() {
-        populateBeamLoomFilter();
         const canEnter = currentRole === 'entry' || currentRole === 'admin';
         const actionTh = document.getElementById('bu-action-th');
         if (actionTh) actionTh.style.display = canEnter ? '' : 'none';
-
         const tbody = document.getElementById('beam-upload-list-body');
         if (!tbody) return;
-
-
-
-        const filterLoom = document.getElementById('bu-filter-loom')?.value || '';
-        const filterDf = (document.getElementById('bu-filter-df')?.value || '').trim().toLowerCase();
+        updateBeamFilterButtonStates();
 
         const filtered = cachedBeamRecords.filter(r => {
-            if (filterLoom && String(r.loomNo || '').trim() !== filterLoom) return false;
-            if (filterDf && !String(r.dfNumber || '').toLowerCase().includes(filterDf)) return false;
+            for (const [key, selected] of Object.entries(beamColumnFilters)) {
+                if (Array.isArray(selected) && !selected.includes(getBeamColumnValue(r,key))) return false;
+            }
             return true;
+        }).sort((a,b)=>{
+            const doneA=isBeamUploadCompleted(a), doneB=isBeamUploadCompleted(b);
+            if(doneA!==doneB) return doneA?1:-1; // Pending first, completed/finished last.
+            return parseBeamTimestampForSort(b).localeCompare(parseBeamTimestampForSort(a));
         });
 
         const firstBlankRow = buildFirstBlankEntryRowHtml(canEnter);
-
         const rowsHtml = filtered.map(r => {
             const safeId = escapeHtml(String(r.id || ''));
             const nc = r.newOrCutting === 'Cutting' ? 'Cutting' : 'New';
             const pillCls = nc === 'Cutting' ? 'beam-status-finished' : 'beam-status-running';
             const lenVal = r.length !== '' && r.length != null && Number.isFinite(Number(r.length)) ? Number(r.length) : 0;
-
             let actionTd = '';
             if (canEnter) {
                 const copyBtn = `<button type="button" class="bu-copy-row-btn" onclick="copyBeamRecordToFirstRow('${safeId}')">Copy</button>`;
-                const adminBtns = currentRole === 'admin'
-                    ? `<button type="button" class="edit-btn" onclick="editBeamUploadRecord('${safeId}')">Edit</button><button type="button" class="del-btn" onclick="deleteBeamUploadRecord('${safeId}')">Del</button>`
-                    : '';
+                const adminBtns = currentRole === 'admin' ? `<button type="button" class="edit-btn" onclick="editBeamUploadRecord('${safeId}')">Edit</button><button type="button" class="del-btn" onclick="deleteBeamUploadRecord('${safeId}')">Del</button>` : '';
                 actionTd = `<td><div class="action-btns">${copyBtn}${adminBtns}</div></td>`;
             }
-
             const finishPending = !(r.finDate && r.finTime && r.finShift);
-            const finishRowAttrs = canEnter && finishPending
-                ? `class="bu-finish-pending-row" title="Click to add Finish Date, Time and Shift" onclick="openBeamFinishModal(${JSON.stringify(String(r.id || ''))})"`
-                : '';
+            const finishRowAttrs = canEnter && finishPending ? `class="bu-finish-pending-row" title="Click to add Finish Date, Time and Shift" onclick="openBeamFinishModal(${JSON.stringify(String(r.id || ''))})"` : '';
+            const completed = isBeamUploadCompleted(r);
             return `
-                <tr ${finishRowAttrs}>
+                <tr ${finishRowAttrs} style="${completed?'background:#f1f5f9;':''}">
                     <td style="font-weight:700;">${escapeHtml(r.loomNo || '-')}</td>
                     <td style="font-weight:700;">${escapeHtml(r.dfNumber || '-')}</td>
-                    <td>${escapeHtml(r.outItemName || '-')}</td>
-                    <td>${escapeHtml(r.inItemName || '-')}</td>
-                    <td>${escapeHtml(r.warpLot || '-')}</td>
-                    <td>${escapeHtml(r.weftLot || '-')}</td>
-                    <td>${escapeHtml(r.warpDensityWeaving || '-')}</td>
-                    <td>${escapeHtml(r.warpDensityInspection || '-')}</td>
-                    <td>${escapeHtml(r.weftDensityWeaving || '-')}</td>
-                    <td>${escapeHtml(r.weftDensityInspection || '-')}</td>
-                    <td>${escapeHtml(r.widthWeaving || '-')}</td>
-                    <td>${escapeHtml(r.widthInspection || '-')}</td>
-                    <td style="font-weight:700;">${escapeHtml(r.totalDensity || '-')}</td>
-                    <td>${escapeHtml(r.rpm || '-')}</td>
+                    <td>${escapeHtml(r.outItemName || '-')}</td><td>${escapeHtml(r.inItemName || '-')}</td>
+                    <td>${escapeHtml(r.warpLot || '-')}</td><td>${escapeHtml(r.weftLot || '-')}</td>
+                    <td>${escapeHtml(r.warpDensityWeaving || '-')}</td><td>${escapeHtml(r.warpDensityInspection || '-')}</td>
+                    <td>${escapeHtml(r.weftDensityWeaving || '-')}</td><td>${escapeHtml(r.weftDensityInspection || '-')}</td>
+                    <td>${escapeHtml(r.widthWeaving || '-')}</td><td>${escapeHtml(r.widthInspection || '-')}</td>
+                    <td style="font-weight:700;">${escapeHtml(r.totalDensity || '-')}</td><td>${escapeHtml(r.rpm || '-')}</td>
                     <td style="font-weight:700;">${lenVal > 0 ? lenVal : '-'}</td>
                     <td style="font-weight:700;">${getBeamUploadTotalProduction(r).toFixed(2)}</td>
-                    <td style="font-weight:700;">${(() => { const bal = getBeamUploadBalance(r); return bal == null ? '-' : bal.toFixed(2); })()}</td>
-                    <td>${(() => { const bal = getBeamUploadBalance(r); const finished = isBeamReplacedByNewDf(r) || (bal != null && bal < 200); return finished ? '<span style="color:#16a34a;font-weight:900;">Beam Finish</span>' : '-'; })()}</td>
-                    <td>${r.runDate ? escapeHtml(formatDateDMY(r.runDate)) : '-'}</td>
-                    <td>${escapeHtml(r.runTime || '-')}</td>
-                    <td>${escapeHtml(r.runShift || '-')}</td>
-                    <td>${finishPending && canEnter ? `<button type="button" class="bu-finish-edit-btn" onclick="event.stopPropagation();openBeamFinishModal('${safeId}')">${r.finDate ? escapeHtml(formatDateDMY(r.finDate)) : 'Add Finish Date'}</button>` : (r.finDate ? escapeHtml(formatDateDMY(r.finDate)) : '-')}</td>
-                    <td>${finishPending && canEnter ? `<button type="button" class="bu-finish-edit-btn" onclick="event.stopPropagation();openBeamFinishModal('${safeId}')">${escapeHtml(r.finTime || 'Add Time')}</button>` : escapeHtml(r.finTime || '-')}</td>
-                    <td>${finishPending && canEnter ? `<button type="button" class="bu-finish-edit-btn" onclick="event.stopPropagation();openBeamFinishModal('${safeId}')">${escapeHtml(r.finShift || 'Add Shift')}</button>` : escapeHtml(r.finShift || '-')}</td>
+                    <td style="font-weight:700;">${(()=>{const bal=getBeamUploadBalance(r);return bal==null?'-':bal.toFixed(2);})()}</td>
+                    <td>${completed?'<span style="color:#16a34a;font-weight:900;">Beam Finish</span>':'-'}</td>
+                    <td>${r.runDate?escapeHtml(formatDateDMY(r.runDate)):'-'}</td><td>${escapeHtml(r.runTime||'-')}</td><td>${escapeHtml(r.runShift||'-')}</td>
+                    <td>${finishPending&&canEnter?`<button type="button" class="bu-finish-edit-btn" onclick="event.stopPropagation();openBeamFinishModal('${safeId}')">${r.finDate?escapeHtml(formatDateDMY(r.finDate)):'Add Finish Date'}</button>`:(r.finDate?escapeHtml(formatDateDMY(r.finDate)):'-')}</td>
+                    <td>${finishPending&&canEnter?`<button type="button" class="bu-finish-edit-btn" onclick="event.stopPropagation();openBeamFinishModal('${safeId}')">${escapeHtml(r.finTime||'Add Time')}</button>`:escapeHtml(r.finTime||'-')}</td>
+                    <td>${finishPending&&canEnter?`<button type="button" class="bu-finish-edit-btn" onclick="event.stopPropagation();openBeamFinishModal('${safeId}')">${escapeHtml(r.finShift||'Add Shift')}</button>`:escapeHtml(r.finShift||'-')}</td>
                     <td><span class="beam-status-pill ${pillCls}">${escapeHtml(nc)}</span></td>
-                    <td>${escapeHtml(r.uploadOperator || '-')}</td>
-                    <td>${escapeHtml(r.checkQc || '-')}</td>
-                    <td>${escapeHtml(r.shiftIncharge || '-')}</td>
-                    <td style="text-align:left;">${escapeHtml(r.remarks || '-')}</td>
-                    ${actionTd}
-                </tr>
-            `;
+                    <td>${escapeHtml(r.uploadOperator||'-')}</td><td>${escapeHtml(r.checkQc||'-')}</td><td>${escapeHtml(r.shiftIncharge||'-')}</td>
+                    <td style="text-align:left;">${escapeHtml(r.remarks||'-')}</td>${actionTd}
+                </tr>`;
         }).join('');
 
         const existingEntryRow = document.getElementById('bu-first-entry-row');
         if (canEnter && existingEntryRow) {
-            // Keep the existing first entry row intact in DOM so open date/time pickers never close or lose values
             const saveBtn = existingEntryRow.querySelector('.bu-inline-save-btn');
             if (saveBtn) saveBtn.textContent = editingBeamRecordId ? 'Update' : 'Save';
-            while (existingEntryRow.nextSibling) {
-                tbody.removeChild(existingEntryRow.nextSibling);
-            }
+            while (existingEntryRow.nextSibling) tbody.removeChild(existingEntryRow.nextSibling);
             existingEntryRow.insertAdjacentHTML('afterend', rowsHtml);
         } else {
             tbody.innerHTML = firstBlankRow + rowsHtml;
             if (editingBeamRecordId) {
                 const activeRec = cachedBeamRecords.find(r => String(r.id) === String(editingBeamRecordId));
-                if (activeRec) {
-                    populateInlineRowFromRecord(activeRec);
-                }
+                if (activeRec) populateInlineRowFromRecord(activeRec);
             }
         }
     }
@@ -4514,11 +4633,26 @@
     let isRefreshingAllData = false;
 
     async function fetchCloudRecordsSilent() {
+        const requestVersion = ++productionFetchVersion;
+        const fetchStartedAt = Date.now();
         try {
             const res = await fetchFreshFirebase('production_records.json');
             if (!res.ok) throw new Error('Network error');
             const data = await res.json();
+            if (requestVersion !== productionFetchVersion) return false;
             const list = data ? Object.values(data) : [];
+            const protectIds = new Set(pendingProductionWrites);
+            for (const [id, writeAt] of productionLocalWriteAt) {
+                if (writeAt > fetchStartedAt) protectIds.add(id);
+                else if (!pendingProductionWrites.has(id)) productionLocalWriteAt.delete(id);
+            }
+            for (const pendingId of protectIds) {
+                const localPending = cachedRecords.find(r => String(r.id) === pendingId);
+                if (localPending) {
+                    const i = list.findIndex(r => String(r.id) === pendingId);
+                    if (i >= 0) list[i] = localPending; else list.push(localPending);
+                }
+            }
             list.sort((a, b) => (Number(a.loomNo) || 0) - (Number(b.loomNo) || 0));
             if (list.length > 0 || !Array.isArray(cachedRecords) || cachedRecords.length === 0) {
                 cachedRecords = list;
