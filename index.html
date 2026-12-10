@@ -36,10 +36,16 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            padding: 24px 14px;
+            border-radius: 16px;
+            background-image: linear-gradient(rgba(225,240,255,.58), rgba(225,240,255,.72)), url('./factory-bg.webp');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
         }
 
         .login-box {
-            background: #ffffff;
+            background: rgba(255,255,255,.96);
             width: 100%;
             max-width: 400px;
             padding: 28px 24px;
@@ -1125,6 +1131,107 @@
         .beam-table thead th, #item-wise-table thead th {
             position: sticky; top: 0; z-index: 5;
         }
+
+        /* Main dashboard navigation - responsive reference layout */
+        #main-dashboard {
+            display:none; margin:0; width:100%; max-width:none; min-height:calc(100vh - 54px);
+            padding:clamp(18px,3vw,38px) clamp(14px,4vw,54px) 0;
+            border-radius:0; overflow:hidden; position:relative;
+            background-image:linear-gradient(rgba(225,241,255,.48),rgba(225,241,255,.62)),url('./factory-bg.webp');
+            background-size:cover; background-position:center; background-repeat:no-repeat;
+            box-shadow:none; display:none; flex-direction:column;
+        }
+        .dashboard-heading {
+            width:min(760px,100%); margin:0 auto clamp(18px,2.5vw,28px);
+            padding:10px 22px 12px; text-align:center; color:#fff;
+            background:linear-gradient(110deg,rgba(5,55,112,.97),rgba(13,83,157,.96));
+            border-radius:14px; box-shadow:0 7px 22px rgba(0,35,80,.22);
+        }
+        .dashboard-heading h1 {font-size:clamp(24px,3.6vw,40px);line-height:1.12;margin:0 0 5px;font-weight:800;}
+        .dashboard-heading p {font-size:clamp(13px,1.8vw,19px);font-style:italic;color:#eaf4ff;margin:0;}
+        .dashboard-grid {
+            width:min(1050px,100%); margin:0 auto; display:grid;
+            grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(12px,2vw,22px);
+        }
+        .dashboard-tile {
+            min-width:0; min-height:clamp(104px,12vw,145px); padding:clamp(12px,2vw,22px);
+            border:1px solid rgba(255,255,255,.95); border-bottom:5px solid #1682ee;
+            border-radius:15px; background:rgba(255,255,255,.91); color:#073b78;
+            cursor:pointer; text-align:left; box-shadow:0 5px 16px rgba(15,50,90,.17);
+            transition:transform .18s,box-shadow .18s; display:grid;
+            grid-template-columns:clamp(52px,7vw,76px) 1fr 34px;
+            grid-template-rows:auto auto; align-items:center; column-gap:clamp(10px,1.6vw,18px);
+        }
+        .dashboard-tile:hover {transform:translateY(-3px);box-shadow:0 10px 24px rgba(15,50,90,.23);}
+        .dashboard-icon {
+            grid-column:1;grid-row:1 / span 2;width:clamp(48px,6.5vw,70px);height:clamp(48px,6.5vw,70px);
+            display:grid;place-items:center;border-radius:50%;background:#e7f2ff;color:#0875ec;
+            margin:0;border-right:0;
+        }
+        .dashboard-icon svg {width:72%;height:72%;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+        .dashboard-tile strong {grid-column:2;grid-row:1;display:block;font-size:clamp(16px,2vw,23px);line-height:1.12;margin:0 0 4px;}
+        .dashboard-tile small {grid-column:2;grid-row:2;color:#42566f;font-size:clamp(11px,1.25vw,14px);line-height:1.25;}
+        .dashboard-tile:after {
+            content:'➜';grid-column:3;grid-row:1 / span 2;width:32px;height:32px;
+            display:grid;place-items:center;border-radius:50%;background:#0875ec;color:white;
+            font-size:21px;font-weight:700;justify-self:end;
+        }
+        .dashboard-tile:nth-child(1){border-bottom-color:#0875ec;color:#063d80;}
+        .dashboard-tile:nth-child(2){border-bottom-color:#079b8c;color:#087b75;}
+        .dashboard-tile:nth-child(2) .dashboard-icon{background:#e0f7f2;color:#079b8c;}
+        .dashboard-tile:nth-child(2):after{background:#079b8c;}
+        .dashboard-tile:nth-child(3){border-bottom-color:#f07800;color:#994000;}
+        .dashboard-tile:nth-child(3) .dashboard-icon{background:#fff0df;color:#ed7000;}
+        .dashboard-tile:nth-child(3):after{background:#ed7000;}
+        .dashboard-tile:nth-child(4){border-bottom-color:#6412d8;color:#4d0ab7;}
+        .dashboard-tile:nth-child(4) .dashboard-icon{background:#f0e8ff;color:#6412d8;}
+        .dashboard-tile:nth-child(4):after{background:#6412d8;}
+        .dashboard-footer {
+            margin:clamp(22px,4vw,42px) -54px 0; margin-top:auto;
+            min-height:54px;padding:13px clamp(16px,3vw,36px) 12px;
+            display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+            color:#fff;background:linear-gradient(180deg,#1e86ef,#0758b8);
+            border-radius:50% 50% 0 0 / 28px 28px 0 0;font-size:13px;
+            box-shadow:0 -5px 18px rgba(0,72,160,.12);
+        }
+        .dashboard-footer .footer-left{display:flex;gap:22px;flex-wrap:wrap;align-items:center;}
+        .dashboard-footer .footer-item{display:flex;align-items:center;gap:7px;white-space:nowrap;}
+        .dashboard-footer .online-dot{width:10px;height:10px;border-radius:50%;background:#00df55;display:inline-block;}
+        .user-bar {
+            display:flex;align-items:center;justify-content:space-between;gap:10px;
+            min-height:46px;padding:7px 16px;margin:0;border-radius:0;
+            background:linear-gradient(100deg,#073c7c,#0758ad);color:#fff;
+            box-shadow:0 2px 8px rgba(0,35,80,.2);
+        }
+        .user-bar .brand-area{display:flex;align-items:center;gap:12px;font-weight:800;font-size:18px;}
+        .user-bar .brand-mark{width:42px;height:34px;display:grid;place-items:center;border-right:2px solid rgba(255,255,255,.55);padding-right:10px;font-size:27px;}
+        .user-bar .role-badge{background:transparent;color:#fff;border:0;padding:4px 8px;font-size:12px;}
+        .user-bar .sync-status{color:#d8ffe6;font-size:12px;}
+        .user-bar .btn-logout{background:#dc2626;border-radius:7px;padding:7px 13px;}
+        .btn-home {background:#eaf2ff!important;color:#1d4ed8!important;border:1px solid #bfdbfe!important;}
+        @media(max-width:620px){
+            body{padding:0;}
+            #main-dashboard{min-height:calc(100vh - 58px);padding:18px 12px 0;}
+            .user-bar{padding:7px 9px;gap:6px;}
+            .user-bar .brand-area{font-size:14px;gap:7px;}
+            .user-bar .brand-mark{width:31px;height:29px;font-size:22px;padding-right:6px;}
+            .user-bar .role-badge,.user-bar .sync-status{font-size:10px;padding:3px;}
+            .user-bar .btn-logout{font-size:10px;padding:6px 8px;}
+            .dashboard-heading{padding:13px 10px;margin-bottom:16px;border-radius:11px;}
+            .dashboard-grid{gap:10px;}
+            .dashboard-tile{min-height:100px;padding:10px 8px;grid-template-columns:42px minmax(0,1fr);grid-template-rows:auto auto;column-gap:8px;}
+            .dashboard-icon{width:40px;height:40px;}
+            .dashboard-tile strong{font-size:14px;}
+            .dashboard-tile small{font-size:10px;}
+            .dashboard-tile:after{display:none;}
+            .dashboard-footer{margin-left:-12px;margin-right:-12px;min-height:50px;padding:11px 12px;font-size:10px;}
+            .dashboard-footer .footer-left{gap:10px;}
+        }
+        @media(max-width:360px){
+            .dashboard-grid{grid-template-columns:1fr;}
+            .dashboard-tile{min-height:78px;grid-template-columns:48px minmax(0,1fr) 28px;}
+            .dashboard-tile:after{display:grid;width:27px;height:27px;font-size:17px;}
+        }
         #data-table thead tr:nth-child(2) th,
         .beam-table thead tr:nth-child(2) th { top: 28px; }
 
@@ -1156,12 +1263,37 @@
 <div id="app-container">
     <!-- Top User Bar -->
     <div class="user-bar no-print">
+        <div class="brand-area"><span class="brand-mark" aria-hidden="true">🏭</span><span>Production Details Sheet</span></div>
         <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
             <span class="role-badge" id="current-role-display">Role: Guest</span>
             <span class="sync-status" id="sync-status">● Live Cloud Sync</span>
         </div>
-        <button type="button" class="btn-logout" onclick="handleLogout()">Logout</button>
+        <div style="display:flex;gap:8px;align-items:center;">
+            <button type="button" class="btn-logout" onclick="handleLogout()">Logout</button>
+            <button type="button" class="btn btn-home no-print" onclick="showDashboard()">← Back</button>
+        </div>
     </div>
+
+    <!-- Main Dashboard: choose a module after login -->
+    <section id="main-dashboard" aria-label="Main Dashboard">
+        <div class="dashboard-heading">
+            <h1>Production Details Sheet</h1>
+            <p>Welcome to Production Dashboard</p>
+        </div>
+        <div class="dashboard-grid">
+            <button type="button" class="dashboard-tile" onclick="showProductionPage()"><span class="dashboard-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20V8l6 3V8l6 3V5h6v15H3Z"/><path d="M7 15h2m3 0h2m3-6h2m-2 4h2m-2 4h2"/></svg></span><strong>Production Machine</strong><small>Production machine sheet and entry form</small></button>
+            <button type="button" class="dashboard-tile" onclick="showBeamUploadPage()"><span class="dashboard-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5"/><path d="M5 14v6h14v-6"/></svg></span><strong>Beam Upload</strong><small>Beam upload records and details</small></button>
+            <button type="button" class="dashboard-tile" onclick="showStopMachineEntryPage()"><span class="dashboard-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6M12 5V2"/></svg></span><strong>Down Time</strong><small>Stop machine and downtime records</small></button>
+            <button type="button" class="dashboard-tile" onclick="showItemWisePage()"><span class="dashboard-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V11h4v9M10 20V5h4v15M16 20V8h4v12"/><path d="M3 20h18"/></svg></span><strong>Production Item</strong><small>View &amp; Entry</small></button>
+        </div>
+        <div class="dashboard-footer no-print">
+            <div class="footer-left">
+                <span class="footer-item">▦ <span id="dashboard-date">Today: --</span></span>
+                <span class="footer-item">◷ <span id="dashboard-time">Time: --</span></span>
+            </div>
+            <span class="footer-item"><i class="online-dot"></i> System Online</span>
+        </div>
+    </section>
 
     <!-- Entry Form Card (Hidden for Guest) -->
     <div class="entry-card" id="entry-section">
@@ -1242,8 +1374,6 @@
                 </div>
                 <button type="button" id="btn-export-excel" class="btn btn-excel no-print" onclick="exportCSV()">Export Excel (CSV)</button>
                 <button type="button" id="btn-print-pdf" class="btn btn-print no-print" onclick="printSheet()">Print / PDF</button>
-                <button type="button" id="btn-item-wise" class="btn btn-excel no-print" onclick="showItemWisePage()">Item-wise Production</button>
-                <button type="button" id="btn-beam-upload" class="btn no-print" onclick="showBeamUploadPage()">Beam Upload Details</button>
             </div>
         </div>
 
@@ -1285,10 +1415,8 @@
 <!-- Item-wise Production Page -->
 <div id="item-wise-page" class="sheet-container" style="display:none; margin-top:18px;">
     <div class="sheet-top-bar">
-        <div class="sheet-title">ITEM-WISE PRODUCTION</div>
+        <div class="sheet-title">PRODUCTION ITEM</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-            <button type="button" class="btn btn-save" id="btn-problem-entry" onclick="showStopMachineEntryPage()">Problem</button>
-            <button type="button" class="btn btn-print" onclick="hideItemWisePage()">Back</button>
         </div>
     </div>
     <div class="item-filter-row" style="display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;align-items:end;">
@@ -1354,7 +1482,6 @@
                     <option value="">All Years</option>
                 </select>
             </div>
-            <button type="button" class="btn btn-print" onclick="hideStopMachineEntryPage()">Back</button>
         </div>
     </div>
 
@@ -1427,7 +1554,6 @@
     <div class="sheet-top-bar">
         <div class="sheet-title">BEAM UPLOAD DETAILS</div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-            <button type="button" class="btn btn-print" onclick="hideBeamUploadPage()">Back</button>
         </div>
     </div>
 
@@ -1437,41 +1563,41 @@
                 <tr>
                     <th rowspan="2"><span class="sm-col-wrap">M/C <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-loom" onclick="toggleBeamColumnFilter('loom',event)">▾</button></span></th>
                     <th rowspan="2"><span class="sm-col-wrap">D/F Number <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-df" onclick="toggleBeamColumnFilter('df',event)">▾</button></span></th>
-                    <th rowspan="2"><span class="sm-col-wrap">Out Item Name <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-outItem" onclick="toggleBeamColumnFilter('outItem',event)">▾</button></span></th>
-                    <th rowspan="2"><span class="sm-col-wrap">In Item Name <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-inItem" onclick="toggleBeamColumnFilter('inItem',event)">▾</button></span></th>
-                    <th rowspan="2"><span class="sm-col-wrap">Warp Lot <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-warpLot" onclick="toggleBeamColumnFilter('warpLot',event)">▾</button></span></th>
-                    <th rowspan="2"><span class="sm-col-wrap">Weft Lot <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-weftLot" onclick="toggleBeamColumnFilter('weftLot',event)">▾</button></span></th>
+                    <th rowspan="2"><span class="sm-col-wrap">Out Item Name </span></th>
+                    <th rowspan="2"><span class="sm-col-wrap">In Item Name </span></th>
+                    <th rowspan="2"><span class="sm-col-wrap">Warp Lot </span></th>
+                    <th rowspan="2"><span class="sm-col-wrap">Weft Lot </span></th>
                     <th colspan="2">Warp Density</th>
                     <th colspan="2">Weft Density</th>
                     <th colspan="2">Width</th>
-                    <th rowspan="2"><span class="sm-col-wrap">Total Density <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-totalDensity" onclick="toggleBeamColumnFilter('totalDensity',event)">▾</button></span></th>
-                    <th rowspan="2"><span class="sm-col-wrap">RPM <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-rpm" onclick="toggleBeamColumnFilter('rpm',event)">▾</button></span></th>
-                    <th rowspan="2"><span class="sm-col-wrap">Length <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-length" onclick="toggleBeamColumnFilter('length',event)">▾</button></span></th>
-                    <th rowspan="2"><span class="sm-col-wrap">Total Production <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-totalProduction" onclick="toggleBeamColumnFilter('totalProduction',event)">▾</button></span></th>
-                    <th rowspan="2"><span class="sm-col-wrap">Balance Length <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-balance" onclick="toggleBeamColumnFilter('balance',event)">▾</button></span></th>
-                    <th rowspan="2"><span class="sm-col-wrap">Low Balance <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-lowBalance" onclick="toggleBeamColumnFilter('lowBalance',event)">▾</button></span></th>
+                    <th rowspan="2"><span class="sm-col-wrap">Total Density </span></th>
+                    <th rowspan="2"><span class="sm-col-wrap">RPM </span></th>
+                    <th rowspan="2"><span class="sm-col-wrap">Length </span></th>
+                    <th rowspan="2"><span class="sm-col-wrap">Total Production </span></th>
+                    <th rowspan="2"><span class="sm-col-wrap">Balance Length </span></th>
+                    <th rowspan="2"><span class="sm-col-wrap">Low Balance </span></th>
                     <th colspan="3">Runing</th>
                     <th colspan="3">Finish / Cutting</th>
                     <th rowspan="2"><span class="sm-col-wrap">New / Cutting <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-newCutting" onclick="toggleBeamColumnFilter('newCutting',event)">▾</button></span></th>
-                    <th rowspan="2"><span class="sm-col-wrap">Upload Operator <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-uploadOperator" onclick="toggleBeamColumnFilter('uploadOperator',event)">▾</button></span></th>
-                    <th rowspan="2"><span class="sm-col-wrap">Check QC <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-checkQc" onclick="toggleBeamColumnFilter('checkQc',event)">▾</button></span></th>
+                    <th rowspan="2"><span class="sm-col-wrap">Upload Operator </span></th>
+                    <th rowspan="2"><span class="sm-col-wrap">Check QC </span></th>
                     <th rowspan="2"><span class="sm-col-wrap">Shift Incharge <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-shiftIncharge" onclick="toggleBeamColumnFilter('shiftIncharge',event)">▾</button></span></th>
                     <th rowspan="2"><span class="sm-col-wrap">Remarks <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-remarks" onclick="toggleBeamColumnFilter('remarks',event)">▾</button></span></th>
                     <th rowspan="2" id="bu-action-th">Action</th>
                 </tr>
                 <tr>
-                    <th class="sub-th"><span class="sm-col-wrap">Weaving <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-warpWeaving" onclick="toggleBeamColumnFilter('warpWeaving',event)">▾</button></span></th>
-                    <th class="sub-th"><span class="sm-col-wrap">Inspection <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-warpInspection" onclick="toggleBeamColumnFilter('warpInspection',event)">▾</button></span></th>
-                    <th class="sub-th"><span class="sm-col-wrap">Weaving <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-weftWeaving" onclick="toggleBeamColumnFilter('weftWeaving',event)">▾</button></span></th>
-                    <th class="sub-th"><span class="sm-col-wrap">Inspection <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-weftInspection" onclick="toggleBeamColumnFilter('weftInspection',event)">▾</button></span></th>
-                    <th class="sub-th"><span class="sm-col-wrap">Weaving <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-widthWeaving" onclick="toggleBeamColumnFilter('widthWeaving',event)">▾</button></span></th>
-                    <th class="sub-th"><span class="sm-col-wrap">Inspection <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-widthInspection" onclick="toggleBeamColumnFilter('widthInspection',event)">▾</button></span></th>
+                    <th class="sub-th"><span class="sm-col-wrap">Weaving </span></th>
+                    <th class="sub-th"><span class="sm-col-wrap">Inspection </span></th>
+                    <th class="sub-th"><span class="sm-col-wrap">Weaving </span></th>
+                    <th class="sub-th"><span class="sm-col-wrap">Inspection </span></th>
+                    <th class="sub-th"><span class="sm-col-wrap">Weaving </span></th>
+                    <th class="sub-th"><span class="sm-col-wrap">Inspection </span></th>
                     <th class="sub-th"><span class="sm-col-wrap">Date <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-runDate" onclick="toggleBeamColumnFilter('runDate',event)">▾</button></span></th>
-                    <th class="sub-th"><span class="sm-col-wrap">Time <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-runTime" onclick="toggleBeamColumnFilter('runTime',event)">▾</button></span></th>
-                    <th class="sub-th"><span class="sm-col-wrap">Shift <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-runShift" onclick="toggleBeamColumnFilter('runShift',event)">▾</button></span></th>
-                    <th class="sub-th"><span class="sm-col-wrap">Date <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-finDate" onclick="toggleBeamColumnFilter('finDate',event)">▾</button></span></th>
-                    <th class="sub-th"><span class="sm-col-wrap">Time <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-finTime" onclick="toggleBeamColumnFilter('finTime',event)">▾</button></span></th>
-                    <th class="sub-th"><span class="sm-col-wrap">Shift <button type="button" class="sm-filter-btn bu-filter-btn" id="bu-fbtn-finShift" onclick="toggleBeamColumnFilter('finShift',event)">▾</button></span></th>
+                    <th class="sub-th"><span class="sm-col-wrap">Time </span></th>
+                    <th class="sub-th"><span class="sm-col-wrap">Shift </span></th>
+                    <th class="sub-th"><span class="sm-col-wrap">Date </span></th>
+                    <th class="sub-th"><span class="sm-col-wrap">Time </span></th>
+                    <th class="sub-th"><span class="sm-col-wrap">Shift </span></th>
                 </tr>
             </thead>
             <tbody id="beam-upload-list-body"></tbody>
@@ -1548,6 +1674,40 @@
     function loginAsGuest() {
         document.getElementById('login-error').style.display = 'none';
         setSession('guest');
+    }
+
+    function hideAllMainSections() {
+        const dashboard = document.getElementById('main-dashboard');
+        if (dashboard) dashboard.style.display = 'none';
+        ['item-wise-page','stop-machine-page','beam-upload-page'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.style.display = 'none';
+        });
+        const entry = document.querySelector('.entry-card');
+        const sheet = document.querySelector('.sheet-container');
+        if (entry) entry.style.display = 'none';
+        if (sheet) sheet.style.display = 'none';
+    }
+
+    function showDashboard() {
+        if (!currentRole) return;
+        hideAllMainSections();
+        const dashboard = document.getElementById('main-dashboard');
+        if (dashboard) dashboard.style.display = 'block';
+        writeSavedSessionValue('weaving_current_view', 'home');
+        writeSavedSessionValue('weaving_current_loom', '');
+        if (currentRole === 'guest') enforceGuestEntryLock();
+        window.scrollTo({top:0, behavior:'smooth'});
+    }
+
+    function showProductionPage() {
+        if (!currentRole) return;
+        hideAllMainSections();
+        resetMainPageView();
+        writeSavedSessionValue('weaving_current_view', 'production');
+        writeSavedSessionValue('weaving_current_loom', '');
+        if (currentRole === 'guest') enforceGuestEntryLock();
+        window.scrollTo({top:0, behavior:'smooth'});
     }
 
     function resetMainPageView() {
@@ -1669,6 +1829,7 @@
         }
         applyPermissions();
         if (restoreView) restoreSavedView();
+        else showDashboard();
         refreshAllPageData();
     }
 
@@ -1685,12 +1846,14 @@
             } else {
                 resetMainPageView();
             }
+        } else if (savedView === 'production' && currentRole) {
+            showProductionPage();
         } else if (savedView === 'stop-machine' && currentRole) {
             showStopMachineEntryPage();
         } else if (savedView === 'beam-upload' && currentRole) {
             showBeamUploadPage();
         } else {
-            resetMainPageView();
+            showDashboard();
         }
     }
 
@@ -2563,6 +2726,7 @@
         if (!currentRole) return;
         writeSavedSessionValue('weaving_current_view', 'item-wise');
         writeSavedSessionValue('weaving_current_loom', '');
+        hideAllMainSections();
         document.querySelector('.entry-card').style.display = 'none';
         document.querySelector('.sheet-container').style.display = 'none';
         document.getElementById('item-wise-page').style.display = 'block';
@@ -3035,6 +3199,7 @@
     function showStopMachineEntryPage() {
         if (!currentRole) return;
         writeSavedSessionValue('weaving_current_view', 'stop-machine');
+        hideAllMainSections();
         document.getElementById('item-wise-page').style.display = 'none';
         const smPage = document.getElementById('stop-machine-page');
         smPage.style.removeProperty('display');
@@ -3668,6 +3833,7 @@
         if (!currentRole) return;
         writeSavedSessionValue('weaving_current_view', 'beam-upload');
         writeSavedSessionValue('weaving_current_loom', '');
+        hideAllMainSections();
         document.querySelector('.entry-card').style.display = 'none';
         document.querySelector('.sheet-container').style.display = 'none';
         document.getElementById('item-wise-page').style.display = 'none';
@@ -4413,8 +4579,7 @@
     let activeBeamFilterCol = null;
 
     function isBeamUploadCompleted(beam) {
-        const bal = getBeamUploadBalance(beam);
-        return !!(isBeamReplacedByNewDf(beam) || (bal != null && bal < 200) || (beam.finDate && beam.finTime && beam.finShift));
+        return !!(beam && beam.finTime);
     }
 
     function getBeamColumnValue(r, key) {
@@ -4839,5 +5004,16 @@
 </script>
 
 
+<script>
+    (function updateDashboardClock(){
+        const dateEl=document.getElementById('dashboard-date');
+        const timeEl=document.getElementById('dashboard-time');
+        if(!dateEl || !timeEl) return;
+        const now=new Date();
+        dateEl.textContent='Today: '+now.toLocaleDateString('en-GB',{day:'2-digit',month:'2-digit',year:'numeric'});
+        timeEl.textContent='Time: '+now.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+        setTimeout(updateDashboardClock,1000);
+    })();
+</script>
 </body>
 </html>
