@@ -724,6 +724,48 @@
             cursor: pointer;
         }
 
+
+
+        body.guest-view #stock-beam-entry-card,
+        body.guest-view .stock-beam-entry-card { display:none !important; }
+
+        /* Stock Beam page */
+        .stock-beam-summary { margin:14px 0 18px; overflow-x:auto; }
+        .stock-beam-summary-table { width:100%; border-collapse:collapse; min-width:520px; font-size:13px; }
+        .stock-beam-summary-table th,.stock-beam-summary-table td { border:1px solid #cbd5e1; padding:11px 12px; text-align:center; }
+        .stock-beam-summary-table th { background:#f1f5f9; color:#0f172a; font-weight:800; }
+        .stock-beam-summary-table td { background:#fff; color:#0f172a; font-size:18px; font-weight:800; }
+        .stock-beam-entry-card { border:1px solid #cbd5e1; border-radius:7px; overflow:hidden; margin:0 0 18px; background:#fff; }
+        .stock-beam-entry-toggle { width:100%; min-height:48px; display:flex; justify-content:space-between; align-items:center; padding:12px 16px; border:0; background:#f1f5f9; color:#0f172a; font-size:15px; font-weight:800; cursor:pointer; text-align:left; }
+        .stock-beam-entry-toggle:hover { background:#e8eef7; }
+        #stock-beam-entry-toggle-icon { font-size:22px; color:#1d4ed8; line-height:1; }
+        .stock-beam-entry-form { padding:16px; border-top:1px solid #e2e8f0; }
+        .stock-beam-form-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+        .stock-beam-remark-field { grid-column:span 2; }
+        .stock-beam-form-actions { display:flex; justify-content:flex-end; margin-top:15px; }
+        .stock-beam-table-wrap { width:100%; overflow-x:auto; }
+        .stock-beam-table { width:100%; min-width:650px; border-collapse:collapse; font-size:13px; }
+        .stock-beam-table th,.stock-beam-table td { border:1px solid #cbd5e1; padding:10px 9px; text-align:center; }
+        .stock-beam-table th { background:#f1f5f9; color:#0f172a; font-weight:800; white-space:nowrap; vertical-align:top; }
+        .stock-beam-th-inner { display:flex; align-items:center; justify-content:center; gap:7px; position:relative; min-height:24px; }
+        .stock-beam-filter-btn { width:21px; height:21px; padding:0; border:1px solid #94a3b8; border-radius:3px; background:linear-gradient(#fff,#e8edf3); color:#334155; font-size:12px; line-height:19px; cursor:pointer; flex:0 0 auto; }
+        .stock-beam-filter-btn:hover,.stock-beam-filter-btn.active { background:#dbeafe; border-color:#2563eb; color:#1d4ed8; }
+        .stock-beam-filter-menu { display:none; position:absolute; z-index:1000; top:calc(100% + 5px); right:0; width:230px; padding:9px; text-align:left; background:#fff; border:1px solid #9ca3af; border-radius:4px; box-shadow:0 5px 18px rgba(15,23,42,.22); color:#1f2937; font-size:12px; font-weight:400; }
+        .stock-beam-filter-menu.open { display:block; }
+        .stock-beam-filter-search { width:100%; box-sizing:border-box; padding:6px 7px; margin:0 0 7px; border:1px solid #cbd5e1; border-radius:3px; font-size:12px; }
+        .stock-beam-filter-actions { display:flex; gap:12px; padding:2px 0 7px; border-bottom:1px solid #e5e7eb; margin-bottom:5px; }
+        .stock-beam-filter-actions button { border:0; padding:0; background:none; color:#2563eb; font-size:12px; cursor:pointer; }
+        .stock-beam-filter-values { max-height:190px; overflow:auto; }
+        .stock-beam-filter-option { display:flex; align-items:center; gap:7px; padding:4px 2px; cursor:pointer; white-space:normal; }
+        .stock-beam-filter-option:hover { background:#eff6ff; }
+        .stock-beam-filter-option input { margin:0; }
+        .stock-beam-filter-footer { display:flex; justify-content:flex-end; padding-top:8px; margin-top:6px; border-top:1px solid #e5e7eb; }
+        .stock-beam-filter-footer button { padding:4px 12px; border:1px solid #2563eb; border-radius:3px; background:#2563eb; color:#fff; cursor:pointer; }
+        .stock-beam-table tbody tr:nth-child(even) { background:#f8fafc; }
+        .stock-beam-empty { color:#64748b; padding:20px!important; }
+        @media(max-width:800px) { .stock-beam-form-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+        @media(max-width:480px) { .stock-beam-form-grid { grid-template-columns:1fr; } .stock-beam-remark-field { grid-column:auto; } .stock-beam-summary-table th,.stock-beam-summary-table td { padding:9px 7px; } }
+
         /* Responsive Media Queries */
         @media (max-width: 992px) {
             .general-grid {
@@ -1198,11 +1240,18 @@
         .dashboard-footer .footer-item{display:flex;align-items:center;gap:7px;white-space:nowrap;}
         .dashboard-footer .online-dot{width:10px;height:10px;border-radius:50%;background:#00df55;display:inline-block;}
         .user-bar {
-            display:flex;align-items:center;justify-content:space-between;gap:10px;
+            display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;
             min-height:46px;padding:7px 16px;margin:0;border-radius:0;
             background:linear-gradient(100deg,#073c7c,#0758ad);color:#fff;
             box-shadow:0 2px 8px rgba(0,35,80,.2);
         }
+        .user-bar .nav-left{justify-self:start;}
+        .user-bar .nav-center{justify-self:center;}
+        .user-bar .nav-right{justify-self:end;}
+        .user-bar .nav-button{min-width:88px;min-height:34px;border:1px solid rgba(255,255,255,.55);border-radius:7px;padding:7px 13px;font-weight:700;cursor:pointer;}
+        .user-bar .btn-logout{background:#dc2626;color:#fff;}
+        .user-bar .btn-home{background:#eaf2ff;color:#1d4ed8;border-color:#bfdbfe;}
+        .user-bar .btn-back{background:#fff;color:#073b78;}
         .user-bar .brand-area{display:flex;align-items:center;gap:12px;font-weight:800;font-size:18px;}
         .user-bar .brand-mark{width:42px;height:34px;display:grid;place-items:center;border-right:2px solid rgba(255,255,255,.55);padding-right:10px;font-size:27px;}
         .user-bar .role-badge{background:transparent;color:#fff;border:0;padding:4px 8px;font-size:12px;}
@@ -1213,10 +1262,7 @@
             body{padding:0;}
             #main-dashboard{min-height:calc(100vh - 58px);padding:18px 12px 0;}
             .user-bar{padding:7px 9px;gap:6px;}
-            .user-bar .brand-area{font-size:14px;gap:7px;}
-            .user-bar .brand-mark{width:31px;height:29px;font-size:22px;padding-right:6px;}
-            .user-bar .role-badge,.user-bar .sync-status{font-size:10px;padding:3px;}
-            .user-bar .btn-logout{font-size:10px;padding:6px 8px;}
+            .user-bar .nav-button{min-width:76px;min-height:32px;font-size:11px;padding:6px 9px;}
             .dashboard-heading{padding:13px 10px;margin-bottom:16px;border-radius:11px;}
             .dashboard-grid{gap:10px;}
             .dashboard-tile{min-height:100px;padding:10px 8px;grid-template-columns:42px minmax(0,1fr);grid-template-rows:auto auto;column-gap:8px;}
@@ -1263,21 +1309,15 @@
 <div id="app-container">
     <!-- Top User Bar -->
     <div class="user-bar no-print">
-        <div class="brand-area"><span class="brand-mark" aria-hidden="true">🏭</span><span>Production Details Sheet</span></div>
-        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-            <span class="role-badge" id="current-role-display">Role: Guest</span>
-            <span class="sync-status" id="sync-status">● Live Cloud Sync</span>
-        </div>
-        <div style="display:flex;gap:8px;align-items:center;">
-            <button type="button" class="btn-logout" onclick="handleLogout()">Logout</button>
-            <button type="button" class="btn btn-home no-print" onclick="showDashboard()">← Back</button>
-        </div>
+        <div class="nav-left"><button type="button" class="nav-button btn-logout" onclick="handleLogout()">Logout</button></div>
+        <div class="nav-center"><button type="button" class="nav-button btn-home" onclick="showDashboard()">Home</button></div>
+        <div class="nav-right"><button type="button" class="nav-button btn-back" onclick="window.history.back()">Back</button></div>
     </div>
 
     <!-- Main Dashboard: choose a module after login -->
     <section id="main-dashboard" aria-label="Main Dashboard">
         <div class="dashboard-heading">
-            <h1>Production Details Sheet</h1>
+            <h1>Weaving Production</h1>
             <p>Welcome to Production Dashboard</p>
         </div>
         <div class="dashboard-grid">
@@ -1285,6 +1325,7 @@
             <button type="button" class="dashboard-tile" onclick="showBeamUploadPage()"><span class="dashboard-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5"/><path d="M5 14v6h14v-6"/></svg></span><strong>Beam Upload</strong><small>Beam upload records and details</small></button>
             <button type="button" class="dashboard-tile" onclick="showStopMachineEntryPage()"><span class="dashboard-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6M12 5V2"/></svg></span><strong>Down Time</strong><small>Stop machine and downtime records</small></button>
             <button type="button" class="dashboard-tile" onclick="showItemWisePage()"><span class="dashboard-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V11h4v9M10 20V5h4v15M16 20V8h4v12"/><path d="M3 20h18"/></svg></span><strong>Production Item</strong><small>View &amp; Entry</small></button>
+            <button type="button" class="dashboard-tile" onclick="showStockBeamPage()"><span class="dashboard-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/><circle cx="7" cy="7" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="9" cy="17" r="2"/></svg></span><strong>Stock Beam</strong><small>Stock Beam</small></button>
         </div>
         <div class="dashboard-footer no-print">
             <div class="footer-left">
@@ -1310,7 +1351,7 @@
                 <div class="form-group">
                     <label for="entry-date">Date</label>
                     <div class="date-input-wrap">
-                        <input type="text" id="entry-date" inputmode="numeric" placeholder="DD-MM-YYYY" maxlength="10" autocomplete="off" oninput="autoFormatDateText(this)" onchange="checkExistingRecord()">
+                        <input type="text" id="entry-date" inputmode="numeric" placeholder="DD/MM/YYYY" maxlength="10" autocomplete="off" oninput="autoFormatDateText(this)" onchange="checkExistingRecord()">
                         <span class="cal-trigger-box" title="Select Date">📅<input type="date" id="entry-date-picker" oninput="datePickerChanged('entry-date-picker','entry-date','entry')" onchange="datePickerChanged('entry-date-picker','entry-date','entry')"></span>
                     </div>
                 </div>
@@ -1357,7 +1398,7 @@
                 <div class="date-filter-box">
                     <label for="filter-date">Date:</label>
                     <div class="date-input-wrap filter-date-wrap">
-                        <input type="text" id="filter-date" inputmode="numeric" placeholder="DD-MM-YYYY" maxlength="10" autocomplete="off" oninput="autoFormatDateText(this)" onchange="filterByDate()">
+                        <input type="text" id="filter-date" inputmode="numeric" placeholder="DD/MM/YYYY" maxlength="10" autocomplete="off" oninput="autoFormatDateText(this)" onchange="filterByDate()">
                         <span class="cal-trigger-box" title="Select Date">📅<input type="date" id="filter-date-picker" oninput="datePickerChanged('filter-date-picker','filter-date','filter')" onchange="datePickerChanged('filter-date-picker','filter-date','filter')"></span>
                     </div>
                     <button type="button" id="btn-all-dates" class="btn btn-all no-print" onclick="toggleAllDates()">ALL</button>
@@ -1409,6 +1450,63 @@
             </tbody>
         </table>
         </div>
+    </div>
+</div>
+
+<!-- Stock Beam Page -->
+<div id="stock-beam-page" class="sheet-container" style="display:none; margin-top:18px;">
+    <div class="sheet-top-bar">
+        <div class="sheet-title">Stock Beam</div>
+
+    </div>
+
+    <!-- Stock Beam Summary -->
+    <div class="stock-beam-summary" aria-label="Stock Beam Summary">
+        <table class="stock-beam-summary-table">
+            <thead><tr><th>Item Name</th><th>Total Beam</th><th>Total Length</th></tr></thead>
+            <tbody id="stock-beam-summary-body"><tr><td colspan="3">No entries yet</td></tr></tbody>
+        </table>
+    </div>
+
+    <!-- Collapsible Stock Beam Entry Form -->
+    <div class="stock-beam-entry-card" id="stock-beam-entry-card">
+        <button type="button" class="stock-beam-entry-toggle" aria-expanded="false" aria-controls="stock-beam-entry-form" onclick="toggleStockBeamEntryForm()">
+            <span id="stock-beam-entry-toggle-label">Entry Form</span><span id="stock-beam-entry-toggle-icon">＋</span>
+        </button>
+        <form id="stock-beam-entry-form" class="stock-beam-entry-form" style="display:none;" onsubmit="saveStockBeamEntry(event)">
+            <div class="stock-beam-form-grid">
+                <div class="form-group"><label for="stock-beam-drawing-date">Drawing Date</label><input id="stock-beam-drawing-date" type="date"></div>
+                <div class="form-group"><label for="stock-beam-df">DF Number</label><input id="stock-beam-df" type="text" placeholder="DF Number" required></div>
+                <div class="form-group"><label for="stock-beam-item">Item Name</label><input id="stock-beam-item" type="text" placeholder="Item Name" required></div>
+                <div class="form-group"><label for="stock-beam-number">Beam Number</label><input id="stock-beam-number" type="text" placeholder="Beam Number" required></div>
+                <div class="form-group"><label for="stock-beam-type">Beam Type</label><select id="stock-beam-type" required><option value="New Beam">New Beam</option><option value="Cutting Beam">Cutting Beam</option></select></div>
+                <div class="form-group"><label for="stock-beam-length">Beam Length</label><input id="stock-beam-length" type="number" min="0" step="any" placeholder="Beam Length" required></div>
+                <div class="form-group"><label for="stock-beam-density">Total Density</label><input id="stock-beam-density" type="text" placeholder="Total Density"></div>
+                <div class="form-group"><label for="stock-beam-lot">Lot Number</label><input id="stock-beam-lot" type="text" placeholder="Lot Number"></div>
+                <div class="form-group stock-beam-remark-field"><label for="stock-beam-remark">Remarks</label><input id="stock-beam-remark" type="text" placeholder="Remarks"></div>
+            </div>
+            <div class="stock-beam-form-actions"><button type="submit" class="btn btn-save">Save Entry</button></div>
+        </form>
+    </div>
+
+    <!-- Stock Beam Sheet -->
+    <div class="stock-beam-table-wrap">
+        <table id="stock-beam-table" class="stock-beam-table">
+            <thead><tr>
+                <th><div class="stock-beam-th-inner"><span>Drawing Date</span><button type="button" class="stock-beam-filter-btn" data-filter="0" aria-label="Filter Drawing Date" title="Filter">▼</button><div class="stock-beam-filter-menu" data-menu="0"></div></div></th>
+                                <th><div class="stock-beam-th-inner"><span>Serial Number</span><button type="button" class="stock-beam-filter-btn" data-filter="1" aria-label="Filter Serial Number" title="Filter">▼</button><div class="stock-beam-filter-menu" data-menu="1"></div></div></th>
+                <th><div class="stock-beam-th-inner"><span>DF Number</span><button type="button" class="stock-beam-filter-btn" data-filter="2" aria-label="Filter DF Number" title="Filter">▼</button><div class="stock-beam-filter-menu" data-menu="2"></div></div></th>
+                <th><div class="stock-beam-th-inner"><span>Item Name</span><button type="button" class="stock-beam-filter-btn" data-filter="3" aria-label="Filter Item Name" title="Filter">▼</button><div class="stock-beam-filter-menu" data-menu="3"></div></div></th>
+                <th><div class="stock-beam-th-inner"><span>Beam Number</span><button type="button" class="stock-beam-filter-btn" data-filter="4" aria-label="Filter Beam Number" title="Filter">▼</button><div class="stock-beam-filter-menu" data-menu="4"></div></div></th>
+                <th><div class="stock-beam-th-inner"><span>Beam Length</span><button type="button" class="stock-beam-filter-btn" data-filter="5" aria-label="Filter Beam Length" title="Filter">▼</button><div class="stock-beam-filter-menu" data-menu="5"></div></div></th>
+                <th><div class="stock-beam-th-inner"><span>Beam Type</span><button type="button" class="stock-beam-filter-btn" data-filter="6" aria-label="Filter Beam Type" title="Filter">▼</button><div class="stock-beam-filter-menu" data-menu="6"></div></div></th>
+                <th><div class="stock-beam-th-inner"><span>Total Density</span><button type="button" class="stock-beam-filter-btn" data-filter="7" aria-label="Filter Total Density" title="Filter">▼</button><div class="stock-beam-filter-menu" data-menu="7"></div></div></th>
+                <th><div class="stock-beam-th-inner"><span>Lot Number</span><button type="button" class="stock-beam-filter-btn" data-filter="8" aria-label="Filter Lot Number" title="Filter">▼</button><div class="stock-beam-filter-menu" data-menu="8"></div></div></th>
+                <th>Remarks</th>
+                <th id="stock-beam-action-th" style="display:none;">Actions</th>
+            </tr></thead>
+            <tbody id="stock-beam-table-body"><tr><td colspan="9" class="stock-beam-empty">No entries yet</td></tr></tbody>
+        </table>
     </div>
 </div>
 
@@ -1498,7 +1596,7 @@
         <div class="form-group">
             <label for="sm-stop-date">Stop Date</label>
             <div class="date-input-wrap">
-                <input type="text" id="sm-stop-date" inputmode="numeric" placeholder="DD-MM-YYYY" maxlength="10" autocomplete="off" oninput="autoFormatDateText(this)">
+                <input type="text" id="sm-stop-date" inputmode="numeric" placeholder="DD/MM/YYYY" maxlength="10" autocomplete="off" oninput="autoFormatDateText(this)">
                 <span class="cal-trigger-box" title="Select Date">📅<input type="date" id="sm-stop-date-picker" oninput="datePickerChanged('sm-stop-date-picker','sm-stop-date','stop')" onchange="datePickerChanged('sm-stop-date-picker','sm-stop-date','stop')"></span>
             </div>
         </div>
@@ -1513,7 +1611,7 @@
         <div class="form-group" id="sm-start-date-group" style="display:none;">
             <label for="sm-start-date">Start / Running Date</label>
             <div class="date-input-wrap">
-                <input type="text" id="sm-start-date" inputmode="numeric" placeholder="DD-MM-YYYY" maxlength="10" autocomplete="off" oninput="autoFormatDateText(this)">
+                <input type="text" id="sm-start-date" inputmode="numeric" placeholder="DD/MM/YYYY" maxlength="10" autocomplete="off" oninput="autoFormatDateText(this)">
                 <span class="cal-trigger-box" title="Select Date">📅<input type="date" id="sm-start-date-picker" oninput="datePickerChanged('sm-start-date-picker','sm-start-date','start')" onchange="datePickerChanged('sm-start-date-picker','sm-start-date','start')"></span>
             </div>
         </div>
@@ -1679,7 +1777,7 @@
     function hideAllMainSections() {
         const dashboard = document.getElementById('main-dashboard');
         if (dashboard) dashboard.style.display = 'none';
-        ['item-wise-page','stop-machine-page','beam-upload-page'].forEach(id => {
+        ['item-wise-page','stop-machine-page','beam-upload-page','stock-beam-page'].forEach(id => {
             const el = document.getElementById(id);
             if (el) el.style.display = 'none';
         });
@@ -1689,11 +1787,45 @@
         if (sheet) sheet.style.display = 'none';
     }
 
+    let restoringAppHistory = false;
+    function trackAppView(view) {
+        if (!restoringAppHistory && currentRole) {
+            window.history.pushState({ weavingAppView: view }, '', window.location.href);
+        }
+    }
+
+    function restoreAppViewFromHistory(view) {
+        if (!currentRole) return;
+        restoringAppHistory = true;
+        try {
+            switch (view) {
+                case 'production': showProductionPage(); break;
+                case 'item-wise': showItemWisePage(); break;
+                case 'stop-machine': showStopMachineEntryPage(); break;
+                case 'beam-upload': showBeamUploadPage(); break;
+                case 'stock-beam': showStockBeamPage(); break;
+                default: showDashboard(); break;
+            }
+        } finally {
+            restoringAppHistory = false;
+        }
+    }
+
     function showDashboard() {
         if (!currentRole) return;
+        trackAppView('home');
+        // Explicitly hide every module and reveal only the Home dashboard.
         hideAllMainSections();
+        ['item-wise-page','stop-machine-page','beam-upload-page','stock-beam-page'].forEach(id => {
+            const page = document.getElementById(id);
+            if (page) page.style.setProperty('display', 'none', 'important');
+        });
+        const entry = document.getElementById('entry-section');
+        const sheet = document.querySelector('.sheet-container');
+        if (entry) entry.style.setProperty('display', 'none', 'important');
+        if (sheet) sheet.style.setProperty('display', 'none', 'important');
         const dashboard = document.getElementById('main-dashboard');
-        if (dashboard) dashboard.style.display = 'block';
+        if (dashboard) dashboard.style.setProperty('display', 'flex', 'important');
         writeSavedSessionValue('weaving_current_view', 'home');
         writeSavedSessionValue('weaving_current_loom', '');
         if (currentRole === 'guest') enforceGuestEntryLock();
@@ -1702,6 +1834,7 @@
 
     function showProductionPage() {
         if (!currentRole) return;
+        trackAppView('production');
         hideAllMainSections();
         resetMainPageView();
         writeSavedSessionValue('weaving_current_view', 'production');
@@ -1714,11 +1847,13 @@
         const itemPage = document.getElementById('item-wise-page');
         const stopPage = document.getElementById('stop-machine-page');
         const beamPage = document.getElementById('beam-upload-page');
+        const stockBeamPage = document.getElementById('stock-beam-page');
         const sheet = document.querySelector('.sheet-container');
         const entryCard = document.querySelector('.entry-card');
         if (itemPage) itemPage.style.display = 'none';
         if (stopPage) stopPage.style.display = 'none';
         if (beamPage) beamPage.style.display = 'none';
+        if (stockBeamPage) stockBeamPage.style.display = 'none';
         if (sheet) sheet.style.display = 'block';
         if (entryCard) entryCard.style.display = 'block';
         window.scrollTo(0, 0);
@@ -1819,6 +1954,7 @@
 
     function setSession(role, restoreView = false) {
         currentRole = role;
+        if (!restoreView) window.history.replaceState({ weavingAppView: 'home' }, '', window.location.href);
         writeSavedSessionValue('weaving_user_role', role);
         if (!restoreView) {
             writeSavedSessionValue('weaving_current_view', 'home');
@@ -1828,33 +1964,18 @@
             resetMainPageView();
         }
         applyPermissions();
-        if (restoreView) restoreSavedView();
-        else showDashboard();
+        // Login and session restoration must always start at Home, never the last module.
+        writeSavedSessionValue('weaving_current_view', 'home');
+        writeSavedSessionValue('weaving_current_loom', '');
+        showDashboard();
         refreshAllPageData();
     }
 
     function restoreSavedView() {
         if (typeof ensureLocalCacheLoaded === 'function') ensureLocalCacheLoaded();
-        const savedView = readSavedSessionValue('weaving_current_view') || 'home';
-        if (savedView === 'item-wise') {
-            showItemWisePage();
-        } else if (savedView === 'entry-form') {
-            const loom = readSavedSessionValue('weaving_current_loom');
-            if (loom && currentRole !== 'guest') {
-                resetMainPageView();
-                selectMachine(Number(loom));
-            } else {
-                resetMainPageView();
-            }
-        } else if (savedView === 'production' && currentRole) {
-            showProductionPage();
-        } else if (savedView === 'stop-machine' && currentRole) {
-            showStopMachineEntryPage();
-        } else if (savedView === 'beam-upload' && currentRole) {
-            showBeamUploadPage();
-        } else {
-            showDashboard();
-        }
+        writeSavedSessionValue('weaving_current_view', 'home');
+        writeSavedSessionValue('weaving_current_loom', '');
+        showDashboard();
     }
 
     function handleLogout() {
@@ -1907,7 +2028,7 @@
 
         const problemBtns = document.querySelectorAll('#btn-problem-entry');
         if (currentRole === 'guest') {
-            roleBadge.textContent = 'Role: Guest (View Only)';
+            if (roleBadge) roleBadge.textContent = 'Role: Guest (View Only)';
             entrySection.style.setProperty('display', 'none', 'important');
             actionTh.style.setProperty('display', 'none', 'important');
             problemBtns.forEach(btn => {
@@ -1919,7 +2040,7 @@
             if (exportBtn) exportBtn.style.setProperty('display', 'none', 'important');
             if (printBtn) printBtn.style.setProperty('display', 'none', 'important');
         } else if (currentRole === 'entry') {
-            roleBadge.textContent = 'Role: Entry User (Entry Only)';
+            if (roleBadge) roleBadge.textContent = 'Role: Entry User (Entry Only)';
             entrySection.style.display = 'block';
             actionTh.style.setProperty('display', 'none', 'important');
             problemBtns.forEach(btn => {
@@ -1930,7 +2051,7 @@
             if (exportBtn) exportBtn.style.setProperty('display', 'none', 'important');
             if (printBtn) printBtn.style.setProperty('display', 'none', 'important');
         } else if (currentRole === 'admin') {
-            roleBadge.textContent = 'Role: Admin (Full Access)';
+            if (roleBadge) roleBadge.textContent = 'Role: Admin (Full Access)';
             entrySection.style.display = 'block';
             actionTh.style.display = '';
             problemBtns.forEach(btn => {
@@ -1962,6 +2083,7 @@
         syncTimer = setInterval(() => {
             fetchCloudRecords();
             fetchBeamUploadRecords();
+            fetchStockBeamRecords();
         }, 4000);
     }
 
@@ -2089,7 +2211,7 @@
         if (!dateValue) return '';
         const parts = String(dateValue).split('-');
         if (parts.length !== 3) return dateValue;
-        return `${parts[2]}-${parts[1]}-${parts[0]}`;
+        return `${parts[2]}/${parts[1]}/${parts[0]}`;
     }
 
     function getISODate(inputId) {
@@ -2130,9 +2252,9 @@
         const digits = String(el.value || '').replace(/\D+/g, '').slice(0, 8);
         let formatted = digits;
         if (digits.length > 4) {
-            formatted = digits.slice(0, 2) + '-' + digits.slice(2, 4) + '-' + digits.slice(4);
+            formatted = digits.slice(0, 2) + '/' + digits.slice(2, 4) + '/' + digits.slice(4);
         } else if (digits.length > 2) {
-            formatted = digits.slice(0, 2) + '-' + digits.slice(2);
+            formatted = digits.slice(0, 2) + '/' + digits.slice(2);
         }
         el.value = formatted;
     }
@@ -2717,13 +2839,17 @@
     }
 
     window.addEventListener('pageshow', enforceGuestEntryLock);
-    window.addEventListener('popstate', enforceGuestEntryLock);
+    window.addEventListener('popstate', function(event) {
+        enforceGuestEntryLock();
+        if (currentRole) restoreAppViewFromHistory(event.state && event.state.weavingAppView);
+    });
     document.addEventListener('visibilitychange', function() {
         if (!document.hidden) enforceGuestEntryLock();
     });
 
     function showItemWisePage() {
         if (!currentRole) return;
+        trackAppView('item-wise');
         writeSavedSessionValue('weaving_current_view', 'item-wise');
         writeSavedSessionValue('weaving_current_loom', '');
         hideAllMainSections();
@@ -3198,6 +3324,7 @@
 
     function showStopMachineEntryPage() {
         if (!currentRole) return;
+        trackAppView('stop-machine');
         writeSavedSessionValue('weaving_current_view', 'stop-machine');
         hideAllMainSections();
         document.getElementById('item-wise-page').style.display = 'none';
@@ -3829,8 +3956,323 @@
         cachedBeamRecords = [];
     }
 
+
+    const STOCK_BEAM_STORAGE_KEY = 'weaving_stock_beam_records';
+    let editingStockBeamIndex = null;
+    let stockBeamFetchInProgress = false;
+    let stockBeamCloudReady = false;
+
+    function getStockBeamRecords() {
+        try {
+            const records = JSON.parse(localStorage.getItem(STOCK_BEAM_STORAGE_KEY) || '[]');
+            return Array.isArray(records) ? records : [];
+        } catch (error) { return []; }
+    }
+
+    function saveStockBeamLocalCache(records) {
+        localStorage.setItem(STOCK_BEAM_STORAGE_KEY, JSON.stringify(records));
+    }
+
+    async function fetchStockBeamRecords() {
+        if (stockBeamFetchInProgress) return;
+        stockBeamFetchInProgress = true;
+        try {
+            const res = await fetchFreshFirebase('stock_beam_records.json');
+            if (!res.ok) throw new Error('Stock Beam cloud read failed');
+            const data = await res.json();
+            let cloudRecords = data ? Object.values(data) : [];
+            if (!cloudRecords.length && !stockBeamCloudReady) {
+                // One-time migration of records already stored on this device, only when the cloud collection is empty.
+                const legacy = getStockBeamRecords();
+                if (legacy.length) {
+                    for (const oldRecord of legacy) {
+                        const migrated = { ...oldRecord, id: oldRecord.id || `SB-${Date.now()}-${Math.random().toString(36).slice(2,8)}` };
+                        const put = await fetch(`${FIREBASE_DB_URL}/stock_beam_records/${encodeURIComponent(migrated.id)}.json`, {
+                            method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(migrated)
+                        });
+                        if (!put.ok) throw new Error('Stock Beam migration failed');
+                    }
+                    const reload = await fetchFreshFirebase('stock_beam_records.json');
+                    if (!reload.ok) throw new Error('Stock Beam cloud reload failed');
+                    const migratedData = await reload.json();
+                    cloudRecords = migratedData ? Object.values(migratedData) : [];
+                }
+            }
+            cloudRecords.sort((a,b) => String(b.drawingDate || b.id || '').localeCompare(String(a.drawingDate || a.id || '')));
+            saveStockBeamLocalCache(cloudRecords);
+            stockBeamCloudReady = true;
+            if (document.getElementById('stock-beam-page')?.style.display !== 'none') renderStockBeamSheet();
+        } catch (error) {
+            setSyncIndicator(false);
+        } finally {
+            stockBeamFetchInProgress = false;
+        }
+    }
+
+    // A stock beam is considered used once its DF Number appears in Beam Upload.
+    // Keep the original stock records stored; derive the available stock dynamically.
+    function getAvailableStockBeamRecords() {
+        const uploadedDfNumbers = new Set(
+            (Array.isArray(cachedBeamRecords) ? cachedBeamRecords : [])
+                .map(record => normalizeDfNumber(record && record.dfNumber))
+                .filter(Boolean)
+        );
+        return getStockBeamRecords().map((record, index) => ({ ...record, _storageIndex: index })).filter(record => {
+            const df = normalizeDfNumber(record && record.df);
+            return !df || !uploadedDfNumbers.has(df);
+        });
+    }
+
+    function findLatestBeamUploadForStockBeam() {
+        const df = (document.getElementById('stock-beam-df')?.value || '').trim().toLowerCase();
+        const item = (document.getElementById('stock-beam-item')?.value || '').trim().toLowerCase();
+        if (!df || !item || !Array.isArray(cachedBeamRecords)) return null;
+        const matches = cachedBeamRecords.filter(r => {
+            const dfMatch = String(r.dfNumber || '').trim().toLowerCase() === df;
+            const itemMatch = [r.outItemName, r.inItemName].some(v => String(v || '').trim().toLowerCase() === item);
+            return dfMatch && itemMatch;
+        });
+        const dateValue = r => String(r.finDate || r.runDate || '');
+        matches.sort((a,b) => dateValue(b).localeCompare(dateValue(a)));
+        return matches[0] || null;
+    }
+
+    function autofillStockBeamDetails() {
+        const record = findLatestBeamUploadForStockBeam();
+        if (!record) return;
+        const density = document.getElementById('stock-beam-density');
+        const lot = document.getElementById('stock-beam-lot');
+        if (density && !density.dataset.userChanged) density.value = record.totalDensity || '';
+        if (lot && !lot.dataset.userChanged) lot.value = record.warpLot || '';
+    }
+
+    ['stock-beam-df','stock-beam-item'].forEach(id => {
+        document.getElementById(id)?.addEventListener('change', () => {
+            ['stock-beam-density','stock-beam-lot'].forEach(fieldId => { const field=document.getElementById(fieldId); if(field) delete field.dataset.userChanged; });
+            autofillStockBeamDetails();
+        });
+        document.getElementById(id)?.addEventListener('blur', autofillStockBeamDetails);
+    });
+    ['stock-beam-density','stock-beam-lot'].forEach(id => {
+        document.getElementById(id)?.addEventListener('input', e => { e.target.dataset.userChanged = '1'; });
+    });
+
+    function toggleStockBeamEntryForm() {
+        if (currentRole !== 'entry' && currentRole !== 'admin') return;
+        const form = document.getElementById('stock-beam-entry-form');
+        const button = document.querySelector('.stock-beam-entry-toggle');
+        const icon = document.getElementById('stock-beam-entry-toggle-icon');
+        const label = document.getElementById('stock-beam-entry-toggle-label');
+        if (!form) return;
+        const opening = form.style.display === 'none' || !form.style.display;
+        form.style.display = opening ? 'block' : 'none';
+        if (button) button.setAttribute('aria-expanded', opening ? 'true' : 'false');
+        if (icon) icon.textContent = opening ? '−' : '＋';
+        if (label) label.textContent = opening ? 'Close Form' : 'Entry Form';
+    }
+
+    const stockBeamFilters = {};
+    let stockBeamOpenFilter = null;
+
+    function stockBeamColumnValues(records) {
+        return [
+            records.map(r => r.drawingDate || ''), records.map((r, i) => String(i + 1)), records.map(r => r.df), records.map(r => r.item),
+            records.map(r => r.beam), records.map(r => r.length), records.map(r => r.beamType || 'New Beam'),
+            records.map(r => r.density), records.map(r => r.lot)
+        ];
+    }
+
+    function closeStockBeamFilterMenus() {
+        document.querySelectorAll('#stock-beam-table .stock-beam-filter-menu.open').forEach(menu => menu.classList.remove('open'));
+        document.querySelectorAll('#stock-beam-table .stock-beam-filter-btn').forEach(btn => btn.classList.remove('active'));
+        stockBeamOpenFilter = null;
+    }
+
+    function openStockBeamFilter(column, button) {
+        closeStockBeamFilterMenus();
+        const menu = document.querySelector(`#stock-beam-table .stock-beam-filter-menu[data-menu="${column}"]`);
+        if (!menu) return;
+        const records = getAvailableStockBeamRecords();
+        const values = [...new Set(stockBeamColumnValues(records)[column].map(v => String(v == null ? '' : v).trim()).filter(Boolean))]
+            .sort((a,b) => a.localeCompare(b, undefined, {numeric:true, sensitivity:'base'}));
+        const selected = stockBeamFilters[column] || [];
+        const esc = value => String(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+        menu.innerHTML = `<input class="stock-beam-filter-search" type="search" placeholder="Search" aria-label="Search filter values">
+            <div class="stock-beam-filter-actions"><button type="button" data-filter-action="all">Select All</button><button type="button" data-filter-action="clear">Clear Filter</button></div>
+            <div class="stock-beam-filter-values">${values.map(value => `<label class="stock-beam-filter-option"><input type="checkbox" value="${esc(value)}" ${!selected.length || selected.includes(value) ? 'checked' : ''}><span>${esc(value)}</span></label>`).join('') || '<span style="color:#64748b">No values</span>'}</div>
+            <div class="stock-beam-filter-footer"><button type="button" data-filter-action="ok">OK</button></div>`;
+        menu.classList.add('open'); button.classList.add('active'); stockBeamOpenFilter = column;
+        const search = menu.querySelector('.stock-beam-filter-search');
+        search.addEventListener('input', () => {
+            const term = search.value.toLocaleLowerCase();
+            menu.querySelectorAll('.stock-beam-filter-option').forEach(option => { option.style.display = option.textContent.toLocaleLowerCase().includes(term) ? 'flex' : 'none'; });
+        });
+        menu.querySelector('[data-filter-action="all"]').addEventListener('click', () => menu.querySelectorAll('.stock-beam-filter-option input').forEach(input => input.checked = true));
+        menu.querySelector('[data-filter-action="clear"]').addEventListener('click', () => { menu.querySelectorAll('.stock-beam-filter-option input').forEach(input => input.checked = false); });
+        menu.querySelector('[data-filter-action="ok"]').addEventListener('click', () => {
+            const checked = [...menu.querySelectorAll('.stock-beam-filter-option input:checked')].map(input => input.value);
+            stockBeamFilters[column] = checked.length === values.length ? [] : checked;
+            closeStockBeamFilterMenus();
+            renderStockBeamSheet();
+        });
+    }
+
+    function renderStockBeamSheet() {
+        const records = getAvailableStockBeamRecords();
+        const body = document.getElementById('stock-beam-table-body');
+        const summaryBody = document.getElementById('stock-beam-summary-body');
+        if (!body || !summaryBody) return;
+
+        const itemMap = new Map();
+        records.forEach(record => {
+            const itemName = String(record.item || '').trim();
+            if (!itemName) return;
+            const key = itemName.toLocaleLowerCase();
+            if (!itemMap.has(key)) itemMap.set(key, { item: itemName, count: 0, length: 0, firstIndex: itemMap.size });
+            const item = itemMap.get(key);
+            item.count += 1;
+            const length = Number.parseFloat(record.length);
+            if (Number.isFinite(length)) item.length += length;
+        });
+        const summary = [...itemMap.values()].sort((a, b) => b.length - a.length || a.firstIndex - b.firstIndex);
+        summaryBody.innerHTML = '';
+        if (!summary.length) summaryBody.innerHTML = '<tr><td colspan="3">No entries yet</td></tr>';
+        else summary.forEach(item => {
+            const row = document.createElement('tr');
+            [item.item, item.count, Number(item.length.toFixed(3)).toString()].forEach(value => { const cell = document.createElement('td'); cell.textContent = String(value); row.appendChild(cell); });
+            summaryBody.appendChild(row);
+        });
+
+        const valuesByColumn = stockBeamColumnValues(records);
+        const visibleRecords = records.map((record, index) => ({record,index})).filter(({record,index}) => {
+            const rowValues = [record.drawingDate || '',String(index+1),record.df,record.item,record.beam,record.length,record.beamType || 'New Beam',record.density,record.lot];
+            return rowValues.every((value,col) => {
+                const selected = stockBeamFilters[col] || [];
+                return !selected.length || selected.includes(String(value == null ? '' : value).trim());
+            });
+        });
+        document.querySelectorAll('#stock-beam-table .stock-beam-filter-btn').forEach(button => {
+            const col = Number(button.dataset.filter);
+            button.classList.toggle('active', !!(stockBeamFilters[col] && stockBeamFilters[col].length));
+        });
+        const actionHeader = document.getElementById('stock-beam-action-th');
+        if (actionHeader) actionHeader.style.display = currentRole === 'admin' ? '' : 'none';
+        body.innerHTML = '';
+        if (!visibleRecords.length) body.innerHTML = `<tr><td colspan="${currentRole === 'admin' ? 11 : 10}" class="stock-beam-empty">${records.length ? 'No matching entries' : 'No entries yet'}</td></tr>`;
+        else visibleRecords.forEach(({record,index}) => {
+            const row = document.createElement('tr');
+            [record.drawingDate || '',index+1,record.df,record.item,record.beam,record.length,record.beamType || 'New Beam',record.density,record.lot,record.remark].forEach(value => { const cell = document.createElement('td'); cell.textContent = value == null ? '' : String(value); row.appendChild(cell); });
+            if (currentRole === 'admin') {
+                const actions = document.createElement('td');
+                actions.innerHTML = `<button type="button" class="btn edit-btn" onclick="editStockBeamEntry(${record._storageIndex})">Edit</button> <button type="button" class="btn del-btn" onclick="deleteStockBeamEntry(${record._storageIndex})">Delete</button>`;
+                row.appendChild(actions);
+            }
+            body.appendChild(row);
+        });
+    }
+
+    document.addEventListener('click', function(event) {
+        const filterButton = event.target.closest('#stock-beam-table .stock-beam-filter-btn');
+        if (filterButton) { openStockBeamFilter(Number(filterButton.dataset.filter), filterButton); return; }
+        if (!event.target.closest('#stock-beam-table .stock-beam-filter-menu')) closeStockBeamFilterMenus();
+    });
+
+    async function saveStockBeamEntry(event) {
+        event.preventDefault();
+        if (currentRole !== 'entry' && currentRole !== 'admin') return;
+        const record = {
+            df: document.getElementById('stock-beam-df').value.trim(),
+            item: document.getElementById('stock-beam-item').value.trim(),
+            beam: document.getElementById('stock-beam-number').value.trim(),
+            beamType: document.getElementById('stock-beam-type').value,
+            length: document.getElementById('stock-beam-length').value.trim(),
+            density: document.getElementById('stock-beam-density').value.trim(),
+            lot: document.getElementById('stock-beam-lot').value.trim(),
+            drawingDate: document.getElementById('stock-beam-drawing-date').value,
+            remark: document.getElementById('stock-beam-remark').value.trim()
+        };
+        if (!record.df || !record.item || !record.beam || record.length === '' || !Number.isFinite(Number(record.length)) || Number(record.length) < 0) return;
+        const records = getStockBeamRecords();
+        const isEditing = editingStockBeamIndex !== null && currentRole === 'admin';
+        const existing = isEditing ? records[editingStockBeamIndex] : null;
+        record.id = existing?.id || `SB-${Date.now()}-${Math.random().toString(36).slice(2,8)}`;
+        if (isEditing) records[editingStockBeamIndex] = record;
+        else records.push(record);
+        saveStockBeamLocalCache(records);
+        editingStockBeamIndex = null;
+        document.getElementById('stock-beam-entry-form').reset();
+        ['stock-beam-density','stock-beam-lot'].forEach(id => { const el=document.getElementById(id); if(el) delete el.dataset.userChanged; });
+        renderStockBeamSheet();
+        try {
+            const res = await fetch(`${FIREBASE_DB_URL}/stock_beam_records/${encodeURIComponent(record.id)}.json`, {
+                method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(record)
+            });
+            if (!res.ok) throw new Error('Stock Beam cloud save failed');
+            setSyncIndicator(true);
+        } catch (error) {
+            setSyncIndicator(false);
+            alert('Saved on this device, but Firebase sync failed. Please check your internet connection.');
+        }
+    }
+
+    function editStockBeamEntry(index) {
+        if (currentRole !== 'admin') return;
+        const record = getStockBeamRecords()[index];
+        if (!record) return;
+        editingStockBeamIndex = index;
+        const fields = { 'stock-beam-drawing-date':record.drawingDate, 'stock-beam-df':record.df, 'stock-beam-item':record.item, 'stock-beam-number':record.beam, 'stock-beam-type':record.beamType || 'New Beam', 'stock-beam-length':record.length, 'stock-beam-density':record.density, 'stock-beam-lot':record.lot, 'stock-beam-remark':record.remark };
+        Object.entries(fields).forEach(([id,value]) => { const el=document.getElementById(id); if(el) el.value=value || ''; });
+        const form=document.getElementById('stock-beam-entry-form');
+        if(form) form.style.display='block';
+        const label=document.getElementById('stock-beam-entry-toggle-label'); if(label) label.textContent='Edit Entry';
+        const icon=document.getElementById('stock-beam-entry-toggle-icon'); if(icon) icon.textContent='−';
+        window.scrollTo({top:form?.getBoundingClientRect().top + window.scrollY - 20 || 0,behavior:'smooth'});
+    }
+
+    async function deleteStockBeamEntry(index) {
+        if (currentRole !== 'admin') return;
+        if (!confirm('Delete this Stock Beam entry?')) return;
+        const records=getStockBeamRecords();
+        if(index<0 || index>=records.length) return;
+        const [deleted] = records.splice(index,1);
+        saveStockBeamLocalCache(records);
+        renderStockBeamSheet();
+        if (deleted?.id) {
+            try {
+                const res = await fetch(`${FIREBASE_DB_URL}/stock_beam_records/${encodeURIComponent(deleted.id)}.json`, { method: 'DELETE' });
+                if (!res.ok) throw new Error('Stock Beam cloud delete failed');
+                setSyncIndicator(true);
+            } catch (error) {
+                setSyncIndicator(false);
+                alert('Deleted on this device, but Firebase sync failed. Please check your internet connection.');
+            }
+        }
+    }
+
+    function showStockBeamPage() {
+        if (!currentRole) return;
+        trackAppView('stock-beam');
+        writeSavedSessionValue('weaving_current_view', 'stock-beam');
+        writeSavedSessionValue('weaving_current_loom', '');
+        hideAllMainSections();
+        const page = document.getElementById('stock-beam-page');
+        if (page) page.style.display = 'block';
+        const entryCard = document.getElementById('stock-beam-entry-card');
+        if (entryCard) entryCard.style.display = currentRole === 'guest' ? 'none' : '';
+        renderStockBeamSheet();
+        fetchStockBeamRecords();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function hideStockBeamPage() {
+        const page = document.getElementById('stock-beam-page');
+        if (page) page.style.display = 'none';
+        showDashboard();
+    }
+
     function showBeamUploadPage() {
         if (!currentRole) return;
+        trackAppView('beam-upload');
         writeSavedSessionValue('weaving_current_view', 'beam-upload');
         writeSavedSessionValue('weaving_current_loom', '');
         hideAllMainSections();
@@ -4050,6 +4492,7 @@
         }
         localStorage.setItem(BEAM_UPLOAD_KEY, JSON.stringify(cachedBeamRecords));
         renderBeamUploadTable();
+        renderStockBeamSheet();
 
         try {
             await fetch(`${FIREBASE_DB_URL}/beam_upload_records/${encodeURIComponent(id)}.json`, {
@@ -4075,8 +4518,9 @@
             setSyncIndicator(true);
             if (beamRecordsChanged) {
                 renderBeamUploadTable();
-                // The production sheet may display a D/F number sourced from Beam Upload.
+                // The production sheet and Stock Beam availability depend on Beam Upload D/F values.
                 renderTable();
+                renderStockBeamSheet();
             }
         } catch (err) {
             setSyncIndicator(false);
@@ -4190,6 +4634,7 @@
         clearInlineBeamCells();
         renderBeamUploadTable();
         renderTable();
+        renderStockBeamSheet();
         const mcEl = document.getElementById('bu-mc-no');
         if (mcEl) mcEl.focus();
 
@@ -4473,7 +4918,7 @@
                 <td style="font-weight:700;background:#f1f5f9;">Auto</td>
                 <td style="background:#f1f5f9;">Auto</td>
                 <td style="background:#f1f5f9;">Auto</td>
-                <td><div class="bu-date-cell-wrap"><input type="text" inputmode="numeric" id="bu-run-date" class="bu-excel-cell" placeholder="DD-MM-YYYY" maxlength="10" value="" autocomplete="off" oninput="autoFormatDateText(this)"><span class="bu-cal-trigger" title="Select Date">📅<input type="date" id="bu-run-date-picker" onfocus="syncBeamPickerFromText('bu-run-date','bu-run-date-picker')" onclick="syncBeamPickerFromText('bu-run-date','bu-run-date-picker')" oninput="onBeamCalendarPicked('bu-run-date-picker','bu-run-date')" onchange="onBeamCalendarPicked('bu-run-date-picker','bu-run-date')"></span></div></td>
+                <td><div class="bu-date-cell-wrap"><input type="text" inputmode="numeric" id="bu-run-date" class="bu-excel-cell" placeholder="DD/MM/YYYY" maxlength="10" value="" autocomplete="off" oninput="autoFormatDateText(this)"><span class="bu-cal-trigger" title="Select Date">📅<input type="date" id="bu-run-date-picker" onfocus="syncBeamPickerFromText('bu-run-date','bu-run-date-picker')" onclick="syncBeamPickerFromText('bu-run-date','bu-run-date-picker')" oninput="onBeamCalendarPicked('bu-run-date-picker','bu-run-date')" onchange="onBeamCalendarPicked('bu-run-date-picker','bu-run-date')"></span></div></td>
                 <td><input type="time" id="bu-run-time" class="bu-excel-cell time-cell" value=""></td>
                 <td>
                     <select id="bu-run-shift" class="bu-excel-cell narrow">
@@ -4483,7 +4928,7 @@
                         <option value="C">C</option>
                     </select>
                 </td>
-                <td><div class="bu-date-cell-wrap"><input type="text" inputmode="numeric" id="bu-fin-date" class="bu-excel-cell" placeholder="DD-MM-YYYY" maxlength="10" value="" autocomplete="off" oninput="autoFormatDateText(this)"><span class="bu-cal-trigger" title="Select Date">📅<input type="date" id="bu-fin-date-picker" onfocus="syncBeamPickerFromText('bu-fin-date','bu-fin-date-picker')" onclick="syncBeamPickerFromText('bu-fin-date','bu-fin-date-picker')" oninput="onBeamCalendarPicked('bu-fin-date-picker','bu-fin-date')" onchange="onBeamCalendarPicked('bu-fin-date-picker','bu-fin-date')"></span></div></td>
+                <td><div class="bu-date-cell-wrap"><input type="text" inputmode="numeric" id="bu-fin-date" class="bu-excel-cell" placeholder="DD/MM/YYYY" maxlength="10" value="" autocomplete="off" oninput="autoFormatDateText(this)"><span class="bu-cal-trigger" title="Select Date">📅<input type="date" id="bu-fin-date-picker" onfocus="syncBeamPickerFromText('bu-fin-date','bu-fin-date-picker')" onclick="syncBeamPickerFromText('bu-fin-date','bu-fin-date-picker')" oninput="onBeamCalendarPicked('bu-fin-date-picker','bu-fin-date')" onchange="onBeamCalendarPicked('bu-fin-date-picker','bu-fin-date')"></span></div></td>
                 <td><input type="time" id="bu-fin-time" class="bu-excel-cell time-cell" value=""></td>
                 <td>
                     <select id="bu-fin-shift" class="bu-excel-cell narrow">
@@ -4783,6 +5228,7 @@
         const itemPage = document.getElementById('item-wise-page');
         const stopPage = document.getElementById('stop-machine-page');
         const beamPage = document.getElementById('beam-upload-page');
+        const stockBeamPage = document.getElementById('stock-beam-page');
         if (itemPage && itemPage.style.display === 'block') {
             populateItemWiseFilters();
             renderItemWise(true);
@@ -4790,6 +5236,8 @@
             renderStopMachineTable();
         } else if (beamPage && beamPage.style.display === 'block') {
             renderBeamUploadTable();
+        } else if (stockBeamPage && stockBeamPage.style.display === 'block') {
+            renderStockBeamSheet();
         } else {
             renderTable();
         }
@@ -4885,7 +5333,8 @@
             await Promise.all([
                 fetchCloudRecordsSilent(),
                 fetchStopMachineRecordsSilent(),
-                fetchBeamUploadRecordsSilent()
+                fetchBeamUploadRecordsSilent(),
+                fetchStockBeamRecords()
             ]);
         } finally {
             isRefreshingAllData = false;
