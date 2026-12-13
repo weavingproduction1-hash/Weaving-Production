@@ -2339,20 +2339,23 @@
         return records.length ? records[0].rpm : '';
     }
 
-    function getLatestItemForMachine(loomNo, entryDate) {
+    // Select one Beam Upload record for both Item Name and D/F Number.
+    // Only uploads on or before the Production Entry date are eligible.
+    function getLatestBeamUploadForMachine(loomNo, entryDate) {
+        const targetDate = parseInlineDate(entryDate || '');
         const records = (Array.isArray(cachedBeamRecords) ? cachedBeamRecords : [])
             .filter(r => {
-                const runDate = parseInlineDate(r.runDate);
-                return String(r.loomNo) === String(loomNo) &&
-                    runDate && (!entryDate || runDate <= entryDate) &&
-                    String(r.inItemName || '').trim() !== '';
+                const runDate = parseInlineDate(r.runDate || r.date || '');
+                return String(r.loomNo) === String(loomNo) && runDate &&
+                    (!targetDate || runDate <= targetDate);
             })
-            .sort((a, b) => {
-                const dateDiff = String(parseInlineDate(b.runDate) || '').localeCompare(String(parseInlineDate(a.runDate) || ''));
-                if (dateDiff) return dateDiff;
-                return String(b.runTime || '').localeCompare(String(a.runTime || ''));
-            });
-        return records.length ? String(records[0].inItemName).trim() : '';
+            .sort((a, b) => parseBeamTimestampForSort(b).localeCompare(parseBeamTimestampForSort(a)));
+        return records.length ? records[0] : null;
+    }
+
+    function getLatestItemForMachine(loomNo, entryDate) {
+        const beam = getLatestBeamUploadForMachine(loomNo, entryDate);
+        return beam ? String(beam.inItemName || '').trim() : '';
     }
 
     function checkExistingRecord() {
@@ -2374,12 +2377,12 @@
             if (currentRole === 'admin') editingOriginalRecord = JSON.parse(JSON.stringify(existing));
             if (currentRole === 'entry') {
                 resetShiftFieldsOnly();
-                document.getElementById('item-name').value = existing.itemName || latestItem;
+                document.getElementById('item-name').value = getLatestBeamUploadForMachine(loomNo, date) ? latestItem : (existing.itemName || latestItem);
                 document.getElementById('rpm').value = existing.rpm || getLatestRpmForMachine(loomNo);
                 alert('This Loom entry for ' + date + ' already exists. Only Admin can edit existing entries.');
                 return;
             }
-            document.getElementById('item-name').value = existing.itemName || latestItem;
+            document.getElementById('item-name').value = getLatestBeamUploadForMachine(loomNo, date) ? latestItem : (existing.itemName || latestItem);
             document.getElementById('rpm').value = existing.rpm || getLatestRpmForMachine(loomNo);
             document.getElementById('remarks').value = existing.remarks || '';
             const sh = get24HourShift(existing);
@@ -2673,7 +2676,8 @@
         document.getElementById('entry-form-wrapper').style.display = 'block';
         setDateInput('entry-date', rec.date);
         document.getElementById('loom-no').value = rec.loomNo;
-        document.getElementById('item-name').value = rec.itemName || '';
+        const beamForRecord = getLatestBeamUploadForMachine(rec.loomNo, rec.date);
+        document.getElementById('item-name').value = beamForRecord ? String(beamForRecord.inItemName || '').trim() : (rec.itemName || '');
         document.getElementById('rpm').value = rec.rpm || '';
         document.getElementById('remarks').value = rec.remarks || '';
 
@@ -2817,7 +2821,8 @@
                 const statusCellClass = statusInfo.cls ? `${statusInfo.cls} status-badge-cell` : 'status-badge-cell';
 
                 const beamInfo = getBeamInfoForLoom(r.loomNo, r.date, r.id);
-                const dfNumberDisplay = r.dfNumber || beamInfo.dfNumber || '-';
+                const itemNameDisplay = beamInfo.beamFound ? beamInfo.inItemName : (r.itemName || '');
+                const dfNumberDisplay = beamInfo.beamFound ? beamInfo.dfNumber : (r.dfNumber || '');
 
                 const actionCell = currentRole === 'admin'
                     ? `<td class="no-print"><div class="action-btns"><button class="edit-btn" onclick="editRecord('${r.id}')">Edit</button><button class="del-btn" onclick="deleteRecord('${r.id}')">Del</button></div></td>`
@@ -2825,8 +2830,8 @@
 
                 tr.innerHTML = `
                     <td style="font-weight:700;">${loomLabel}</td>
-                    <td>${escapeHtml(r.itemName || '-')}</td>
-                    <td style="font-weight:700;">${escapeHtml(dfNumberDisplay)}</td>
+                    <td>${escapeHtml(itemNameDisplay || '-')}</td>
+                    <td style="font-weight:700;">${escapeHtml(dfNumberDisplay || '-')}</td>
                     <td>${escapeHtml(r.rpm || '-')}</td>
                     <td>${sh24.prod !== '' ? sh24.prod : '-'}</td>
                     <td>${sh24.weft !== '' ? sh24.weft : '-'}</td>
@@ -3212,8 +3217,8 @@
         const rows = records.map(r => [
             formatDateDMY(r.date),
             r.loomNo,
-            `"${(r.itemName || '').replace(/"/g, '""')}"`,
-            `"${(r.dfNumber || getBeamInfoForLoom(r.loomNo, r.date).dfNumber || '').replace(/"/g, '""')}"`,
+            `"${(getBeamInfoForLoom(r.loomNo, r.date, r.id).beamFound ? getBeamInfoForLoom(r.loomNo, r.date, r.id).inItemName : (r.itemName || '')).replace(/"/g, '""')}"`,
+            `"${(getBeamInfoForLoom(r.loomNo, r.date, r.id).beamFound ? getBeamInfoForLoom(r.loomNo, r.date, r.id).dfNumber : (r.dfNumber || '')).replace(/"/g, '""')}"`,
             r.rpm || '',
             get24HourShift(r).prod, get24HourShift(r).weft, get24HourShift(r).eff, get24HourShift(r).down, get24HourShift(r).run,
             r.totalProd,
@@ -4695,49 +4700,17 @@
 
     function getBeamInfoForLoom(loomNo, recordDate, recordId = '') {
         const targetLoom = String(loomNo || '').trim();
-        const beamListAll = (typeof cachedBeamRecords !== 'undefined' && Array.isArray(cachedBeamRecords))
-            ? cachedBeamRecords
-            : [];
-
-        const recObj = recordId ? cachedRecords.find(r => String(r.id || '') === String(recordId)) : null;
-        let dfNumber = String((recObj && recObj.dfNumber) || '').trim();
-
-        let matched = null;
-        if (dfNumber) {
-            const normTargetDf = normalizeDfNumber(dfNumber);
-            const dfBeams = beamListAll.filter(b => String(b.loomNo || '').trim() === targetLoom && normalizeDfNumber(b.dfNumber) === normTargetDf);
-            if (dfBeams.length) {
-                dfBeams.sort((a, b) => parseBeamTimestampForSort(b).localeCompare(parseBeamTimestampForSort(a)));
-                matched = dfBeams[0];
-                dfNumber = String(matched.dfNumber || dfNumber).trim();
-            }
-        }
-
-        if (!matched && targetLoom) {
-            const loomBeams = beamListAll.filter(b => String(b.loomNo || '').trim() === targetLoom);
-            if (loomBeams.length) {
-                loomBeams.sort((a, b) => parseBeamTimestampForSort(b).localeCompare(parseBeamTimestampForSort(a)));
-                const recIso = parseYearMonth(recordDate || '').iso || String(recordDate || '').trim();
-                if (recIso) {
-                    matched = loomBeams.find(b => {
-                        const bIso = parseYearMonth(b.runDate || b.date || '').iso || String(b.runDate || b.date || '').trim();
-                        return !bIso || bIso <= recIso;
-                    });
-                }
-                if (!matched) {
-                    matched = loomBeams[0];
-                }
-                dfNumber = String(matched.dfNumber || '').trim();
-            }
-        }
-
+        const beamListAll = Array.isArray(cachedBeamRecords) ? cachedBeamRecords : [];
+        const matched = getLatestBeamUploadForMachine(targetLoom, recordDate);
+        const dfNumber = matched ? String(matched.dfNumber || '').trim() : '';
+        const inItemName = matched ? String(matched.inItemName || '').trim() : '';
         if (!matched) {
-            return { dfNumber, balanceLength: '-' };
+            return { dfNumber: '', inItemName: '', beamFound: false, balanceLength: '-' };
         }
 
         const beamLen = parseNumericLength(matched.length);
         if (!Number.isFinite(beamLen)) {
-            return { dfNumber, balanceLength: '-' };
+            return { dfNumber, inItemName, beamFound: true, balanceLength: '-' };
         }
 
         const normDf = normalizeDfNumber(dfNumber);
@@ -4748,8 +4721,8 @@
         const matchingRecords = cachedRecords
             .filter(r => {
                 if (normDf) {
-                    let rDf = String(r.dfNumber || '').trim();
-                    if (!rDf) {
+                    let rDf = '';
+                    {
                         // Resolve D/F from beam upload sheet for this record's loom & date
                         const rLoom = String(r.loomNo || '').trim();
                         const rIso = parseYearMonth(r.date || '').iso || String(r.date || '').trim();
@@ -4797,7 +4770,7 @@
         }
 
         const finalBal = (recordId || recIso) ? matchedBalance : runningBalance;
-        return { dfNumber, balanceLength: finalBal.toFixed(2) };
+        return { dfNumber, inItemName, beamFound: true, balanceLength: finalBal.toFixed(2) };
     }
 
     // Beam Upload-এর নির্দিষ্ট D/F Number অনুযায়ী Production Sheet-এর মোট Production।
