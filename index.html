@@ -2339,11 +2339,20 @@
         return records.length ? records[0].rpm : '';
     }
 
-    function getLatestItemForMachine(loomNo) {
-        const records = cachedRecords
-            .filter(r => String(r.loomNo) === String(loomNo) && r.itemName && String(r.itemName).trim() !== '')
-            .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
-        return records.length ? String(records[0].itemName).trim() : '';
+    function getLatestItemForMachine(loomNo, entryDate) {
+        const records = (Array.isArray(cachedBeamRecords) ? cachedBeamRecords : [])
+            .filter(r => {
+                const runDate = parseInlineDate(r.runDate);
+                return String(r.loomNo) === String(loomNo) &&
+                    runDate && (!entryDate || runDate <= entryDate) &&
+                    String(r.inItemName || '').trim() !== '';
+            })
+            .sort((a, b) => {
+                const dateDiff = String(parseInlineDate(b.runDate) || '').localeCompare(String(parseInlineDate(a.runDate) || ''));
+                if (dateDiff) return dateDiff;
+                return String(b.runTime || '').localeCompare(String(a.runTime || ''));
+            });
+        return records.length ? String(records[0].inItemName).trim() : '';
     }
 
     function checkExistingRecord() {
@@ -2351,7 +2360,7 @@
         if (date) setDateInput('entry-date', date);
         const loomNo = document.getElementById('loom-no').value;
         if (!loomNo) return;
-        const latestItem = getLatestItemForMachine(loomNo);
+        const latestItem = getLatestItemForMachine(loomNo, date);
         if (!date) {
             document.getElementById('item-name').value = latestItem;
             // Always load RPM for the currently selected machine; do not retain another machine's RPM.
@@ -4521,6 +4530,7 @@
                 // The production sheet and Stock Beam availability depend on Beam Upload D/F values.
                 renderTable();
                 renderStockBeamSheet();
+                if (document.getElementById('loom-no')?.value) checkExistingRecord();
             }
         } catch (err) {
             setSyncIndicator(false);
